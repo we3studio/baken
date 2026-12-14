@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAKEN — Dostawcy, 4 warianty sekcji</title>
+<style>
+/* ─────────────────────────────────────────────────────────────
+   BAKEN · O nas · sekcja „Dostawcy” — trzy warianty
+   Tokeny z pliku Figma (ink / stone / rule) i ze styleguide'u.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --ink: #141414;
+  --paper: #ffffff;
+  --stone: #f4f2ee;
+  --rule: #e4e1db;
+
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --pad: 40px;   /* margines strony */
+  --gap: 20px;   /* rynna siatki */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+@media (max-width: 760px) { :root { --pad: 20px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 44px; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, p, ol, ul, figure { margin: 0; padding: 0; font-weight: 400; }
+ol, ul { list-style: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid #0000ff; outline-offset: 3px; }
+
+/* ── Oprawa prezentacji (nie jest częścią projektu) ── */
+.doc {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; justify-content: space-between; gap: 24px;
+  padding: 14px var(--pad);
+  background: var(--ink); color: var(--paper);
+  font: 400 12px/1.3 var(--mono);
+}
+.doc nav { display: flex; gap: 20px; }
+.doc a { color: inherit; text-decoration: none; opacity: .55; transition: opacity .2s ease; }
+.doc a:hover { opacity: 1; }
+
+.note {
+  max-width: 1440px; margin: 0 auto;
+  padding: 72px var(--pad) 24px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px var(--gap);
+  font: 400 12px/1.55 var(--mono);
+}
+.note b { font-weight: 400; text-transform: uppercase; letter-spacing: .04em; }
+.note p { max-width: 400px; }
+.note--intro { padding-top: 48px; }
+.ref { max-width: 1440px; margin: 0 auto; padding: 0 var(--pad) 8px; }
+.ref img { width: min(100%, 670px); border: 1px solid var(--rule); }
+.end { max-width: 1440px; margin: 0 auto; padding: 48px var(--pad) 96px; font: 400 12px/1.55 var(--mono); }
+.end p { max-width: 560px; }
+@media (max-width: 760px) { .note { grid-template-columns: 1fr; } }
+
+/* ── Wspólne dla trzech wariantów ── */
+.dv { background: var(--stone); overflow-x: clip; }
+.dv__in { max-width: 1440px; margin: 0 auto; padding: var(--pad); }
+.lead { font: 400 16px/1.45 var(--sans); letter-spacing: -0.096px; }
+
+/* ═════════════════════════════════════════════════════════════
+   A — Justowanie zdjęciem
+   Nazwisko w skali display, resztę wiersza domyka zdjęcie.
+   ═════════════════════════════════════════════════════════════ */
+.a {
+  --fs: clamp(34px, 6.67vw, 96px);          /* 96px przy 1440 */
+  --extra: clamp(140px, 16.7vw, 240px);     /* o ile rośnie otwarty wiersz */
+}
+.a__head {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap);
+  margin-bottom: clamp(64px, 8.3vw, 120px);
+}
+.a__title { font: 400 32px/.9 var(--sans); text-transform: uppercase; }
+.a__head .lead { grid-column: 3; max-width: 440px; }
+
+.a__list { border-bottom: 1px solid var(--rule); }
+.a__row {
+  display: flex; align-items: flex-end; gap: var(--gap);
+  height: calc(var(--fs) * .9 + 32px);
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+  font-size: var(--fs);
+  overflow: hidden;
+  transition: height .8s var(--ease);
+  cursor: default;
+}
+.a__row.is-open { height: calc(var(--fs) * .9 + 32px + var(--extra)); }
+.a__row:focus-visible { outline-offset: -2px; }
+.a__id { flex: none; display: flex; align-items: flex-start; gap: 12px; }
+.a__name {
+  font: 400 1em/.9 var(--sans);
+  letter-spacing: -.02em; text-transform: uppercase; white-space: nowrap;
+}
+/* produkt wisi przy górnej krawędzi wersalików, jak przypis */
+.a__what {
+  font: 400 16px/1 var(--sans); letter-spacing: -0.096px; white-space: nowrap;
+  margin-top: calc(var(--fs) * .095 - 2px);
+}
+/* okno: zamknięte ma wysokość wersalika i stoi na linii pisma */
+.a__win {
+  flex: 1; min-width: 0; align-self: stretch;
+  margin: .095em 0 .085em;
+  position: relative; overflow: hidden;
+}
+.a__win img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 760px) {
+  .a { --fs: 8.4vw; }
+  .a__head { grid-template-columns: 1fr; row-gap: 24px; }
+  .a__head .lead { grid-column: 1; }
+  .a__row, .a__row.is-open { flex-direction: column; align-items: stretch; gap: 12px; height: auto; }
+  .a__win { flex: none; height: 48px; margin: 0; transition: height .8s var(--ease); }
+  .a__row.is-open .a__win { height: 220px; }
+  .a__what { font-size: 14px; }
+}
+
+/* ═════════════════════════════════════════════════════════════
+   B — Na linii
+   Jedna linia przez całą szerokość, zdjęcia na przemian nad i pod.
+   ═════════════════════════════════════════════════════════════ */
+.b {
+  --top: clamp(340px, 29.2vw, 420px);   /* strefa nad linią */
+  --bot: clamp(290px, 27.1vw, 390px);   /* strefa pod linią */
+}
+.b__in { position: relative; }
+.b__head {
+  position: absolute; top: var(--pad); left: var(--pad); z-index: 1;
+  width: calc((100% - 2 * var(--pad)) * .4 - 12px);   /* dwie kolumny z pięciu */
+}
+.b__title {
+  font: 400 clamp(44px, 5.56vw, 80px)/.9 var(--sans);
+  letter-spacing: -.01em; text-transform: uppercase;
+}
+.b__head .lead { margin-top: 24px; max-width: 440px; }
+
+.b__grid {
+  position: relative;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--gap);
+}
+.b__col {
+  display: grid; grid-template-rows: var(--top) var(--bot);
+  transition: opacity .45s ease;
+  cursor: default;
+}
+.b__cap { display: flex; flex-direction: column; gap: 6px; }
+.b__no { font: 500 12px/1.2 var(--sans); font-variant-numeric: tabular-nums; }
+.b__name { font: 400 22px/1 var(--sans); text-transform: uppercase; }
+.b__what { font: 400 14px/1.45 var(--sans); }
+
+.b__ph { position: relative; overflow: hidden; width: 100%; }
+.b__ph img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 1.4s var(--ease);
+}
+.b__ph--tall { aspect-ratio: 32 / 45; }
+.b__ph--short { aspect-ratio: 1; }
+
+/* „down”: podpis nad linią, zdjęcie zwisa pod nią */
+.b__col--down .b__cap { grid-row: 1; align-self: end; padding-bottom: 16px; }
+.b__col--down .b__ph { grid-row: 2; align-self: start; margin-top: 20px; }
+/* „up”: zdjęcie stoi na linii, podpis pod nią */
+.b__col--up .b__ph { grid-row: 1; align-self: end; margin-bottom: 20px; }
+.b__col--up .b__cap { grid-row: 2; align-self: start; padding-top: 16px; }
+
+.b__line {
+  position: absolute; top: var(--top); left: calc(50% - 50vw);
+  width: 100vw; height: 1px; background: var(--ink);
+  pointer-events: none;
+}
+.b__dot {
+  position: absolute; top: var(--top);
+  left: calc(var(--active, 0) * (100% + var(--gap)) / 5);
+  width: 16px; height: 16px; margin-top: -8px;
+  border-radius: 50%; background: var(--ink);
+  transition: left .9s var(--ease);
+  pointer-events: none;
+}
+.b__grid.is-hovering .b__col:not(.is-active) { opacity: .2; }
+.b__grid.is-hovering .b__col.is-active .b__ph img { transform: scale(1.04); }
+
+@media (max-width: 1000px) {
+  .b__head { position: static; width: auto; margin-bottom: 64px; }
+  .b__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .b__col { display: flex; flex-direction: column; gap: 12px; }
+  .b__col .b__ph { order: -1; margin: 0; }
+  .b__col .b__cap { padding: 0; }
+  .b__line, .b__dot { display: none; }
+}
+
+/* ═════════════════════════════════════════════════════════════
+   C — Okładka
+   Jeden dostawca naraz; nazwisko przechodzi przez zdjęcie.
+   ═════════════════════════════════════════════════════════════ */
+.c__stage {
+  position: relative;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr auto;
+  column-gap: var(--gap);
+  container-type: inline-size;
+  --pw: calc((100% - 2 * var(--gap)) / 3);   /* szerokość zdjęcia = środkowa kolumna */
+}
+.c__figure {
+  grid-column: 1 / -1; grid-row: 1 / -1;
+  position: relative; display: flex; justify-content: center;
+}
+.c__photo {
+  position: relative; width: var(--pw); aspect-ratio: 440 / 592;
+  overflow: hidden; background: var(--rule);
+}
+.c__photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity .9s ease;
+}
+.c__photo img.is-on { opacity: 1; }
+/* delikatne przyciemnienie pasa, przez który idzie nazwisko */
+.c__photo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(20,20,20,.06) 0%, rgba(20,20,20,.1) 36%, rgba(20,20,20,.5) 62%, rgba(20,20,20,.1) 88%, rgba(20,20,20,.06) 100%);
+}
+/* dwie identyczne warstwy nazwiska: ink pod zdjęciem, paper przycięta do zdjęcia */
+.c__name { position: absolute; inset: 0; pointer-events: none; }
+.c__name span {
+  position: absolute; left: 0; right: 0; top: 62%;
+  transform: translateY(-50%);
+  text-align: center; white-space: nowrap;
+  font: 400 9.4cqw/.92 var(--sans);          /* 128px przy 1440 */
+  letter-spacing: -.025em; text-transform: uppercase;
+  transition: opacity .35s ease, transform .7s var(--ease);
+}
+.c__name--paper { color: var(--paper); clip-path: inset(0 calc((100% - var(--pw)) / 2)); }
+.c__stage.is-out .c__name span { opacity: 0; transform: translateY(-50%) translateY(.1em); }
+
+.c__head { grid-column: 1; grid-row: 1; z-index: 1; max-width: 325px; }
+.c__title { font: 400 14px/1.2 var(--sans); text-transform: uppercase; }
+.c__head .lead { margin-top: 16px; }
+
+.c__index {
+  grid-column: 3; grid-row: 1; z-index: 1;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+}
+.c__index button {
+  display: flex; align-items: center;
+  font: 400 14px/1.2 var(--sans); text-transform: uppercase;
+  opacity: .2; transition: opacity .3s ease;
+}
+/* kropka aktywnego: wsuwa się przed nazwę i odsuwa ją o 20px */
+.c__index button::before {
+  content: ""; flex: none;
+  width: 0; height: 8px; margin-right: 0;
+  border-radius: 50%; background: var(--ink);
+  transition: width .5s var(--ease), margin-right .5s var(--ease);
+}
+.c__index button:hover, .c__index button[aria-current="true"] { opacity: 1; }
+.c__index button[aria-current="true"]::before { width: 8px; margin-right: 12px; }
+
+.c__count {
+  grid-column: 1; grid-row: 3; z-index: 1; align-self: end;
+  font: 500 12px/1.2 var(--sans); font-variant-numeric: tabular-nums;
+}
+.c__meta { grid-column: 3; grid-row: 3; z-index: 1; align-self: end; display: flex; flex-direction: column; gap: 8px; }
+.c__label { font: 400 12px/1.2 var(--sans); text-transform: uppercase; }
+.c__what { font: 400 20px/1.3 var(--sans); }
+.c__count, .c__what { transition: opacity .35s ease; }
+.c__stage.is-out .c__count, .c__stage.is-out .c__what { opacity: 0; }
+
+@media (max-width: 900px) {
+  .c__stage { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 32px; --pw: 100%; }
+  .c__head, .c__figure, .c__index, .c__count, .c__meta { grid-column: 1; grid-row: auto; }
+  .c__head { max-width: none; order: -1; }
+  .c__meta { order: 3; }
+  .c__index { order: 4; }
+  .c__count { order: 5; }
+}
+
+/* ═════════════════════════════════════════════════════════════
+   D — Taśma nazwisk (na podstawie referencji mwg_effect125)
+   Pas tytułów, aktywny na osi 1/3 szerokości, licznik, zdjęcie
+   otwierane ze środka, tekst wymieniany z przesunięciem.
+   Bez scrolla i bez GSAP: napędzają ją klik, strzałki i klawisze.
+   ═════════════════════════════════════════════════════════════ */
+.d {
+  --io4: cubic-bezier(.76, 0, .24, 1);   /* power4.inOut */
+  --io3: cubic-bezier(.65, 0, .35, 1);   /* power3.inOut */
+  touch-action: pan-y;
+}
+.d__in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); }
+.d__title { grid-column: 1; font: 400 32px/.9 var(--sans); text-transform: uppercase; }
+/* lewa krawędź licznika wyznacza oś: do niej dojeżdża aktywne nazwisko */
+.d__index {
+  grid-column: 2; align-self: start; justify-self: start;
+  font: 500 12px/1.2 var(--sans); font-variant-numeric: tabular-nums;
+}
+.d__in > .lead { grid-column: 3; max-width: 440px; }
+
+.d__titles {
+  grid-column: 1 / -1;
+  width: 100vw;                                   /* pas wychodzi poza siatkę, do krawędzi ekranu */
+  margin: clamp(88px, 11.1vw, 160px) 0 clamp(64px, 8.3vw, 120px) calc(50% - 50vw);
+}
+.d__track {
+  display: flex; align-items: flex-end; gap: clamp(48px, 8.33vw, 120px);
+  width: max-content;
+  will-change: transform;
+}
+.d__name {
+  font: 400 clamp(40px, 5.56vw, 80px)/.9 var(--sans);   /* display-1: 80px przy 1440 */
+  letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; text-align: left;
+  opacity: .2;
+}
+.d__name[aria-current="true"] { opacity: 1; }
+
+.d__media { grid-column: 1; position: relative; aspect-ratio: 3 / 2; overflow: hidden; }
+/* okno rośnie od zera, zdjęcie w środku maleje z 2× do 1× */
+.d__ph {
+  position: absolute; inset: 0; overflow: hidden;
+  transform: scale(0); transition: transform .8s var(--io4); will-change: transform;
+}
+.d__ph img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transform: scale(2); transition: transform .8s var(--io4); will-change: transform;
+}
+.d__ph.is-on, .d__ph.is-on img { transform: scale(1); }
+
+.d__side { grid-column: 2; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
+.d__what { display: flex; flex-direction: column; gap: 8px; }
+.d__label { font: 400 12px/1.2 var(--sans); text-transform: uppercase; }
+.d__copies { display: grid; }
+.d__copy {
+  grid-area: 1 / 1;
+  font: 400 24px/1.3 var(--sans); letter-spacing: -.1px; white-space: nowrap;
+  opacity: 0; visibility: hidden;
+  transform: translateX(calc(var(--dir, 1) * 15px));
+}
+.d__copy.is-on {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity .5s var(--io3), transform .5s var(--io3);
+}
+.d__copy.is-out {
+  visibility: visible; transform: translateX(calc(var(--dir, 1) * -15px));
+  transition: opacity .5s var(--io3), transform .5s var(--io3), visibility 0s .5s;
+}
+.d__nav { display: flex; gap: 8px; }
+.d__arrow { font: 400 20px/1 var(--sans); padding: 8px 12px 8px 0; transition: opacity .3s ease; }
+.d__arrow:disabled { opacity: .2; cursor: default; }
+
+@media (max-width: 760px) {
+  .d__in { grid-template-columns: 1fr; }
+  .d__title, .d__index, .d__in > .lead, .d__media, .d__side { grid-column: 1; }
+  .d__index { order: 1; margin-top: 48px; }
+  .d__in > .lead { margin-top: 24px; }
+  .d__titles { order: 2; margin-top: 12px; margin-bottom: 24px; }
+  .d__media { order: 3; }
+  .d__side { order: 4; flex-direction: row; align-items: flex-end; margin-top: 16px; }
+  .d__name { font-size: 11vw; white-space: normal; max-width: calc(100vw - 2 * var(--pad)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="doc">
+  <span>BAKEN / O nas / Dostawcy — 4 warianty sekcji</span>
+  <nav aria-label="Warianty">
+    <a href="#start">Start</a>
+    <a href="#a">A</a>
+    <a href="#b">B</a>
+    <a href="#c">C</a>
+    <a href="#d">D</a>
+  </nav>
+</header>
+
+<div class="note note--intro" id="start">
+  <p><b>Punkt wyjścia</b><br>Sekcja z makiety: nagłówek 80 px, zdjęcie po lewej, pięć wierszy po prawej.</p>
+  <p>Treść, kolory, krój i linie zostają. W każdym wariancie prowadzi co innego: typografia (A), linia (B), zdjęcie (C). D powstał z referencji: pas nazwisk, licznik i zdjęcie otwierane ze środka, ale bez scrolla.</p>
+  <p>Najedź na dostawcę; w D kliknij nazwisko albo strzałkę. Wszystkie działają też z klawiatury (Tab) i na dotyk.</p>
+</div>
+<div class="ref"><img src="assets/dostawcy/oryginal.png" alt="Obecna sekcja „Od kogo kupujemy” z pliku Figma: zdjęcie po lewej i lista pięciu dostawców po prawej"></div>
+
+<!-- ═══════════════ A ═══════════════ -->
+<div class="note" id="a">
+  <p><b>A / Justowanie zdjęciem</b></p>
+  <p>Nazwiska w 96 px są całą kompozycją. Resztę wiersza domyka zdjęcie, więc każdy wiersz kończy się równo: krótkie nazwisko dostaje długi kadr, długie mały. Produkt wisi przy nazwisku jak przypis.</p>
+  <p>Jeden wiersz jest zawsze otwarty. Ruch kursora w dół listy otwiera kolejne; wysokość sekcji się nie zmienia.</p>
+</div>
+<section class="dv a" aria-labelledby="a-title">
+  <div class="dv__in">
+    <header class="a__head">
+      <h2 class="a__title" id="a-title">Od kogo<br>kupujemy.</h2>
+      <p class="lead">Kupujemy od ludzi, których znamy z&nbsp;imienia i&nbsp;nazwiska. To od nich przyjeżdżają do nas nabiał, warzywa, zioła i&nbsp;jajka.</p>
+    </header>
+    <ol class="a__list">
+      <li class="a__row is-open" tabindex="0">
+        <span class="a__id"><span class="a__name">Marian Nowak</span><span class="a__what">nabiał</span></span>
+        <span class="a__win"><img src="assets/dostawcy/01-nabial.jpg" alt="" style="object-position:50% 54%"></span>
+      </li>
+      <li class="a__row" tabindex="0">
+        <span class="a__id"><span class="a__name">Majlertowie</span><span class="a__what">warzywa</span></span>
+        <span class="a__win"><img src="assets/dostawcy/02-warzywa.jpg" alt="" style="object-position:50% 46%"></span>
+      </li>
+      <li class="a__row" tabindex="0">
+        <span class="a__id"><span class="a__name">Jabłońscy</span><span class="a__what">zioła i&nbsp;pomidory</span></span>
+        <span class="a__win"><img src="assets/dostawcy/03-pomidory.jpg" alt="" style="object-position:50% 26%"></span>
+      </li>
+      <li class="a__row" tabindex="0">
+        <span class="a__id"><span class="a__name">Roźwienica</span><span class="a__what">jajka</span></span>
+        <span class="a__win"><img src="assets/dostawcy/04-jajka.jpg" alt="" style="object-position:50% 52%"></span>
+      </li>
+      <li class="a__row" tabindex="0">
+        <span class="a__id"><span class="a__name">Bianca Mozzarella</span><span class="a__what">polska mozzarella</span></span>
+        <span class="a__win"><img src="assets/dostawcy/05-mozzarella.jpg" alt="" style="object-position:50% 50%"></span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══════════════ B ═══════════════ -->
+<div class="note" id="b">
+  <p><b>B / Na linii</b></p>
+  <p>Jedna linia biegnie przez całą szerokość ekranu. Zdjęcia na przemian stoją na niej i z niej zwisają, podpis jest zawsze po drugiej stronie. Wszystkich pięciu dostawców widać naraz, nagłówek 80 px zajmuje wolny róg.</p>
+  <p>Kropka jedzie po linii do wskazanego dostawcy (ten sam gest co kropka na łuku ze strony głównej), pozostali schodzą do 20% krycia.</p>
+</div>
+<section class="dv b" aria-labelledby="b-title">
+  <div class="dv__in b__in">
+    <header class="b__head">
+      <h2 class="b__title" id="b-title">Od kogo<br>kupujemy.</h2>
+      <p class="lead">Kupujemy od ludzi, których znamy z&nbsp;imienia i&nbsp;nazwiska. To od nich przyjeżdżają do nas nabiał, warzywa, zioła i&nbsp;jajka.</p>
+    </header>
+    <ol class="b__grid">
+      <li class="b__col b__col--down is-active" tabindex="0">
+        <div class="b__cap"><span class="b__no">01</span><h3 class="b__name">Marian Nowak</h3><p class="b__what">nabiał</p></div>
+        <figure class="b__ph b__ph--tall"><img src="assets/dostawcy/01-nabial.jpg" alt="" style="object-position:50% 56%"></figure>
+      </li>
+      <li class="b__col b__col--down" tabindex="0">
+        <div class="b__cap"><span class="b__no">02</span><h3 class="b__name">Majlertowie</h3><p class="b__what">warzywa</p></div>
+        <figure class="b__ph b__ph--short"><img src="assets/dostawcy/02-warzywa.jpg" alt="" style="object-position:50% 46%"></figure>
+      </li>
+      <li class="b__col b__col--up" tabindex="0">
+        <figure class="b__ph b__ph--tall"><img src="assets/dostawcy/03-pomidory.jpg" alt=""></figure>
+        <div class="b__cap"><span class="b__no">03</span><h3 class="b__name">Jabłońscy</h3><p class="b__what">zioła i&nbsp;pomidory</p></div>
+      </li>
+      <li class="b__col b__col--down" tabindex="0">
+        <div class="b__cap"><span class="b__no">04</span><h3 class="b__name">Roźwienica</h3><p class="b__what">jajka</p></div>
+        <figure class="b__ph b__ph--tall"><img src="assets/dostawcy/04-jajka.jpg" alt=""></figure>
+      </li>
+      <li class="b__col b__col--up" tabindex="0">
+        <figure class="b__ph b__ph--short"><img src="assets/dostawcy/05-mozzarella.jpg" alt="" style="object-position:50% 52%"></figure>
+        <div class="b__cap"><span class="b__no">05</span><h3 class="b__name">Bianca Mozzarella</h3><p class="b__what">polska mozzarella</p></div>
+      </li>
+      <li class="b__line" aria-hidden="true"></li>
+      <li class="b__dot" aria-hidden="true"></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══════════════ C ═══════════════ -->
+<div class="note" id="c">
+  <p><b>C / Okładka</b></p>
+  <p>Jeden dostawca naraz, jak okładka magazynu. Nazwisko w 128 px przechodzi przez zdjęcie: na tle jest w ink, na zdjęciu w paper. Nagłówek sekcji schodzi do roli żywej paginy, cztery rogi trzymają resztę treści.</p>
+  <p>Lista po prawej przełącza dostawcę, kropka wsuwa się przed aktywną nazwę. Bez ruchu kursora okładka zmienia się sama co kilka sekund.</p>
+</div>
+<section class="dv c" aria-labelledby="c-title">
+  <div class="dv__in">
+    <div class="c__stage">
+      <div class="c__figure" aria-hidden="true">
+        <p class="c__name c__name--ink"><span>Marian Nowak</span></p>
+        <div class="c__photo">
+          <img class="is-on" src="assets/dostawcy/01-nabial.jpg" alt="">
+          <img src="assets/dostawcy/02-warzywa.jpg" alt="">
+          <img src="assets/dostawcy/03-pomidory.jpg" alt="">
+          <img src="assets/dostawcy/04-jajka.jpg" alt="">
+          <img src="assets/dostawcy/05-mozzarella.jpg" alt="">
+        </div>
+        <p class="c__name c__name--paper"><span>Marian Nowak</span></p>
+      </div>
+
+      <header class="c__head">
+        <h2 class="c__title" id="c-title">Od kogo kupujemy.</h2>
+        <p class="lead">Kupujemy od ludzi, których znamy z&nbsp;imienia i&nbsp;nazwiska. To od nich przyjeżdżają do nas nabiał, warzywa, zioła i&nbsp;jajka.</p>
+      </header>
+
+      <ol class="c__index">
+        <li><button type="button" aria-current="true" data-what="nabiał">Marian Nowak</button></li>
+        <li><button type="button" data-what="warzywa">Majlertowie</button></li>
+        <li><button type="button" data-what="zioła i&nbsp;pomidory">Jabłońscy</button></li>
+        <li><button type="button" data-what="jajka">Roźwienica</button></li>
+        <li><button type="button" data-what="polska mozzarella">Bianca Mozzarella</button></li>
+      </ol>
+
+      <p class="c__count" aria-hidden="true">01 / 05</p>
+      <p class="c__meta" aria-live="polite"><span class="c__label">Kupujemy</span><span class="c__what">nabiał</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ D ═══════════════ -->
+<div class="note" id="d">
+  <p><b>D / Taśma nazwisk</b></p>
+  <p>Z referencji: nazwiska jadą jednym pasem, aktywne staje na osi w 1/3 szerokości, pozostałe mają 20% krycia. Na tej samej osi stoją licznik, produkt i strzałki. Zdjęcie otwiera się ze środka, produkt wymienia się z przesunięciem.</p>
+  <p>Bez scrolla i bez reakcji na ruch kursora: dostawcę zmienia klik w nazwisko, strzałki, klawisze ← → i przeciągnięcie palcem.</p>
+</div>
+<section class="dv d" aria-labelledby="d-title">
+  <div class="dv__in d__in">
+    <h2 class="d__title" id="d-title">Od kogo<br>kupujemy.</h2>
+    <p class="d__index" aria-hidden="true"><span class="d__cur">01</span> / 05</p>
+    <p class="lead">Kupujemy od ludzi, których znamy z&nbsp;imienia i&nbsp;nazwiska. To od nich przyjeżdżają do nas nabiał, warzywa, zioła i&nbsp;jajka.</p>
+
+    <div class="d__titles">
+      <div class="d__track">
+        <button type="button" class="d__name" aria-current="true">Marian Nowak</button>
+        <button type="button" class="d__name">Majlertowie</button>
+        <button type="button" class="d__name">Jabłońscy</button>
+        <button type="button" class="d__name">Roźwienica</button>
+        <button type="button" class="d__name">Bianca Mozzarella</button>
+      </div>
+    </div>
+
+    <div class="d__media" aria-hidden="true">
+      <div class="d__ph is-on"><img src="assets/dostawcy/01-nabial.jpg" alt="" style="object-position:50% 54%" draggable="false"></div>
+      <div class="d__ph"><img src="assets/dostawcy/02-warzywa.jpg" alt="" style="object-position:50% 46%" draggable="false"></div>
+      <div class="d__ph"><img src="assets/dostawcy/03-pomidory.jpg" alt="" style="object-position:50% 26%" draggable="false"></div>
+      <div class="d__ph"><img src="assets/dostawcy/04-jajka.jpg" alt="" style="object-position:50% 52%" draggable="false"></div>
+      <div class="d__ph"><img src="assets/dostawcy/05-mozzarella.jpg" alt="" style="object-position:50% 50%" draggable="false"></div>
+    </div>
+
+    <div class="d__side">
+      <p class="d__what" aria-live="polite">
+        <span class="d__label">Kupujemy</span>
+        <span class="d__copies">
+          <span class="d__copy is-on">nabiał</span>
+          <span class="d__copy">warzywa</span>
+          <span class="d__copy">zioła i&nbsp;pomidory</span>
+          <span class="d__copy">jajka</span>
+          <span class="d__copy">polska mozzarella</span>
+        </span>
+      </p>
+      <div class="d__nav">
+        <button type="button" class="d__arrow" aria-label="Poprzedni dostawca" disabled>←</button>
+        <button type="button" class="d__arrow" aria-label="Następny dostawca">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="end">
+  <p>Zdjęcia są zastępcze: w pliku pasują do tematu tylko dwa (śniadanie na marmurze i talerze na stołkach), więc pięć kadrów to dwa pełne zdjęcia i trzy wycinki. Docelowo każdy dostawca dostaje własne zdjęcie.</p>
+</footer>
+
+<script>
+(() => {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ── A: otwarty jest wiersz z pasa, w którym stoi kursor.
+        Pasy są stałe (wysokość listy / 5), więc otwieranie nie przesuwa celu spod kursora. ── */
+  const aList = document.querySelector(".a__list");
+  if (aList) {
+    const rows = [...aList.children];
+    const open = (i) => rows.forEach((r, k) => r.classList.toggle("is-open", k === i));
+    aList.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const box = aList.getBoundingClientRect();
+      const i = Math.floor(((e.clientY - box.top) / box.height) * rows.length);
+      open(Math.min(rows.length - 1, Math.max(0, i)));
+    });
+    rows.forEach((r, i) => {
+      r.addEventListener("click", (e) => { if (e.pointerType !== "mouse") open(i); });
+      r.addEventListener("focus", () => open(i));
+    });
+  }
+
+  /* ── B: kropka jedzie do wskazanej kolumny, reszta przygasa. ── */
+  const bGrid = document.querySelector(".b__grid");
+  if (bGrid) {
+    const cols = [...bGrid.querySelectorAll(".b__col")];
+    const pick = (i) => {
+      bGrid.style.setProperty("--active", i);
+      cols.forEach((c, k) => c.classList.toggle("is-active", k === i));
+      bGrid.classList.add("is-hovering");
+    };
+    const rest = () => bGrid.classList.remove("is-hovering");
+    cols.forEach((c, i) => {
+      c.addEventListener("pointerenter", () => pick(i));
+      c.addEventListener("focus", () => pick(i));
+      c.addEventListener("blur", rest);
+    });
+    bGrid.addEventListener("pointerleave", rest);
+  }
+
+  /* ── C: okładka. Lista przełącza, poza tym zmienia się sama. ── */
+  const stage = document.querySelector(".c__stage");
+  if (stage) {
+    const buttons = [...stage.querySelectorAll(".c__index button")];
+    const photos = [...stage.querySelectorAll(".c__photo img")];
+    const names = [...stage.querySelectorAll(".c__name span")];
+    const what = stage.querySelector(".c__what");
+    const count = stage.querySelector(".c__count");
+    const pad = (n) => String(n).padStart(2, "0");
+    let current = 0, swap = 0, timer = 0, paused = false, visible = false;
+
+    const show = (i) => {
+      if (i === current) return;
+      current = i;
+      buttons.forEach((b, k) => k === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+      photos.forEach((p, k) => p.classList.toggle("is-on", k === i));
+      stage.classList.add("is-out");
+      clearTimeout(swap);
+      swap = setTimeout(() => {
+        names.forEach((n) => { n.textContent = buttons[i].textContent; });
+        what.innerHTML = buttons[i].dataset.what;
+        count.textContent = `${pad(i + 1)} / ${pad(buttons.length)}`;
+        stage.classList.remove("is-out");
+      }, reduced.matches ? 0 : 320);
+    };
+
+    const tick = () => { if (!paused && visible && !reduced.matches) show((current + 1) % buttons.length); };
+    timer = setInterval(tick, 4200);
+
+    buttons.forEach((b, i) => {
+      b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") show(i); });
+      b.addEventListener("focus", () => show(i));
+      b.addEventListener("click", () => show(i));
+    });
+    stage.addEventListener("pointerenter", () => { paused = true; });
+    stage.addEventListener("pointerleave", () => { paused = false; });
+    stage.addEventListener("focusin", () => { paused = true; });
+    stage.addEventListener("focusout", () => { paused = false; });
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: .5 }).observe(stage);
+  }
+
+  /* ── D: taśma nazwisk. Postęp „p” (0…4) pełni rolę postępu scrolla z referencji,
+        tylko że zmienia go klik w nazwisko, strzałki, klawisze albo przeciągnięcie palcem. ── */
+  const d = document.querySelector(".d");
+  if (d) {
+    const wrap = d.querySelector(".d__titles");
+    const track = d.querySelector(".d__track");
+    const names = [...track.children];
+    const medias = [...d.querySelectorAll(".d__ph")];
+    const copies = [...d.querySelectorAll(".d__copy")];
+    const side = d.querySelector(".d__side");
+    const cur = d.querySelector(".d__cur");
+    const axisEl = d.querySelector(".d__index");
+    const arrows = [...d.querySelectorAll(".d__arrow")];
+    const n = names.length;
+    const pad2 = (v) => String(v).padStart(2, "0");
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const ease = (t) => (t < .5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2);   // power4.inOut
+
+    let offsets = [], p = 0, target = 0, active = 0, raf = 0, last = 0;
+
+    const setActive = (a) => {
+      const prev = active;
+      active = a;
+      cur.textContent = pad2(a + 1);
+      names.forEach((el, k) => (k === a ? el.setAttribute("aria-current", "true") : el.removeAttribute("aria-current")));
+      medias.forEach((m, k) => m.classList.toggle("is-on", k <= a));   // w przód okna się nakładają, w tył zwijają
+      side.style.setProperty("--dir", a > prev ? 1 : -1);
+      void side.offsetWidth;
+      copies.forEach((c, k) => { c.classList.toggle("is-on", k === a); c.classList.toggle("is-out", k === prev); });
+      arrows[0].disabled = a === 0;
+      arrows[1].disabled = a === n - 1;
+    };
+
+    const render = () => {
+      if (!offsets.length) return;
+      const i = Math.min(n - 2, Math.floor(p));
+      const e = ease(clamp(p - i, 0, 1));
+      track.style.transform = `translate3d(${offsets[i] + (offsets[i + 1] - offsets[i]) * e}px,0,0)`;
+      names.forEach((el, k) => { el.style.opacity = k === i ? 1 - .8 * e : k === i + 1 ? .2 + .8 * e : .2; });
+      const a = Math.round(p);
+      if (a !== active) setActive(a);
+    };
+
+    const loop = (now) => {
+      const dt = Math.min(.05, (now - last) / 1000);
+      last = now;
+      p += (target - p) * (reduced.matches ? 1 : 1 - Math.exp(-dt / .16));
+      if (Math.abs(target - p) < .0005) p = target;
+      render();
+      raf = p === target ? 0 : requestAnimationFrame(loop);
+    };
+    const go = (t) => {
+      target = clamp(t, 0, n - 1);
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
+    };
+
+    /* oś = lewa krawędź licznika; offsets[k] ustawia k-te nazwisko na osi */
+    const measure = () => {
+      const t0 = track.getBoundingClientRect().left;
+      const axis = axisEl.getBoundingClientRect().left - wrap.getBoundingClientRect().left;
+      offsets = names.map((el) => axis - (el.getBoundingClientRect().left - t0));
+      render();
+    };
+    measure();
+    new ResizeObserver(measure).observe(wrap);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+    /* dotyk: przeciągnięcie w bok = jedno nazwisko */
+    let sx = null, sy = 0, from = 0, swiped = false;
+    d.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse") return;
+      sx = e.clientX; sy = e.clientY; from = Math.round(target); swiped = false;
+    });
+    d.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "mouse" || sx === null) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!swiped && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) swiped = true;
+      if (swiped) go(from - clamp(dx / (wrap.clientWidth * .6), -1, 1));
+    });
+    const release = (e) => {
+      if (sx === null) return;
+      const dx = e.clientX - sx;
+      sx = null;
+      if (swiped) go(Math.abs(dx) > 40 ? from - Math.sign(dx) : from);
+    };
+    d.addEventListener("pointerup", release);
+    d.addEventListener("pointercancel", () => { if (sx !== null) { sx = null; go(from); } });
+
+    names.forEach((el, k) => {
+      el.addEventListener("click", () => { if (swiped) { swiped = false; return; } go(k); });
+      el.addEventListener("focus", () => { if (el.matches(":focus-visible")) go(k); });
+    });
+    arrows.forEach((b, k) => b.addEventListener("click", () => go(Math.round(target) + (k ? 1 : -1))));
+    d.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") go(Math.round(target) + 1);
+      if (e.key === "ArrowLeft") go(Math.round(target) - 1);
+    });
+  }
+})();
+</script>
+</body>
+</html>

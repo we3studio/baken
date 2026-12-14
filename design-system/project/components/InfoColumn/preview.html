@@ -1,0 +1,6 @@
+<!-- @dsCard group="Informacje" height=300 width=1100 -->
+<div id="root" style="padding:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:start;background:var(--stone)"></div>
+<script>
+const h = React.createElement; const B = window.BAKEN;
+ReactDOM.createRoot(document.getElementById("root")).render(h(React.Fragment,null, h(B.InfoColumn,{label:"Godziny",value:"Pn–czw 8:00–22:00\nPt–sob 8:00–23:00\nNd 8:00–22:00"}), h(B.InfoColumn,{label:"Adres",value:"Krochmalna 61\n00-864 Warszawa, Wola",link:"Wyznacz trasę"}), h(B.InfoColumn,{label:"Kontakt",value:"+ 48 000 000 000\nbrowary@baken.pl"}), h(B.InfoColumn,{label:"Rezerwacje",value:"Pn – pt: rezerwacje przez cały dzień.\nWeekendowe śniadania: bez rezerwacji.\nWieczory: rezerwacje od 16:30.",link:"Zarezerwuj stolik"})));
+</script>

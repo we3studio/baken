@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Browary Warszawskie — BAKEN</title>
+  <meta name="description" content="BAKEN Browary Warszawskie, Krochmalna 61. Nasz największy lokal: śniadania, kolacje, naturalne wino i przestrzeń na eventy." />
+  <link rel="stylesheet" href="design-system/project/components/bundle.css" />
+  <link rel="stylesheet" href="lokal.css?v=2" />
+</head>
+<body>
+
+  <!-- ───────── Nawigacja (NavBar w wersji na jasne tło) ───────── -->
+  <header class="top wrap">
+    <a class="top__logo" href="index.html" aria-label="BAKEN — strona główna">
+      <img src="assets/baken-wordmark-black.svg" width="1138.5" height="256.503" alt="BAKEN" />
+    </a>
+    <nav class="bk-nav bk-nav--ink" aria-label="Główna">
+      <div class="bk-nav__menu">
+        <div class="bk-nav__links">
+          <a href="#lokale" aria-current="true">Lokale</a>
+          <a href="#menu">Menu</a>
+          <a href="#eventy">Eventy &amp; Catering</a>
+          <a href="#">O nas</a>
+          <a href="#">Sklep</a>
+        </div>
+        <a class="bk-button" href="#rezerwacja">Zarezerwuj</a>
+      </div>
+      <a class="bk-nav__lang" href="#" lang="en" aria-label="English version">EN</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ───────── Hero lokalu ───────── -->
+    <section class="hero wrap" data-node-id="2059:1461">
+      <div class="hero__text">
+        <p class="meta hero__index"><span>Lokal 02 / 04</span><span>Wola</span></p>
+        <h1 class="display">Browary<br />Warszawskie.</h1>
+        <div class="hero__foot">
+          <p class="bk-lead">Nasz największy lokal: śniadania, kolacje, naturalne wino i przestrzeń na eventy.</p>
+          <div class="bk-linkrow bk-linkrow--wide">
+            <a class="bk-textlink" href="#rezerwacja">Zarezerwuj stolik</a>
+            <a class="bk-textlink" href="#menu">Zobacz menu</a>
+          </div>
+        </div>
+      </div>
+      <div class="bk-photo hero__photo">
+        <img src="assets/chleb.jpg" alt="Bochenki chleba na zakwasie i bagietki na drewnianych półkach" />
+      </div>
+    </section>
+
+    <!-- ───────── Informacje praktyczne ───────── -->
+    <section class="info wrap" aria-label="Informacje praktyczne" data-node-id="2059:1469">
+      <div class="info__col">
+        <h2 class="meta">Godziny</h2>
+        <dl class="hours" id="hours">
+          <div data-days="1 2 3 4"><dt>pn – czw</dt><dd>8:00 – 22:00</dd></div>
+          <div data-days="5 6"><dt>pt – sob</dt><dd>8:00 – 23:00</dd></div>
+          <div data-days="0"><dt>nd</dt><dd>8:00 – 22:00</dd></div>
+        </dl>
+        <p class="status" id="status" hidden><span class="status__dot" aria-hidden="true"></span><span id="status-text"></span></p>
+      </div>
+      <div class="info__col">
+        <h2 class="meta">Adres</h2>
+        <p class="bk-body">Krochmalna 61<br />Wola, Warszawa<br />
+          <a class="bk-plain" href="https://www.google.com/maps/dir/?api=1&destination=Krochmalna+61+Warszawa" target="_blank" rel="noopener">(wyznacz trasę)</a></p>
+      </div>
+      <div class="info__col">
+        <h2 class="meta">Kontakt</h2>
+        <p class="bk-body"><a class="bk-plain" href="tel:+48000000000">+ 48 000 000 000</a><br />
+          <a class="bk-plain" href="mailto:browary@baken.pl">browary@baken.pl</a></p>
+      </div>
+      <div class="info__col">
+        <h2 class="meta">Rezerwacje</h2>
+        <p class="bk-body">pn – pt: rezerwacje przez cały dzień<br />
+          weekendy, śniadania: bez rezerwacji, walk-in<br />
+          weekendy, wieczory: rezerwacje od 16:30</p>
+        <div class="bk-linkrow"><a class="bk-textlink" href="#rezerwacja">Zarezerwuj stolik</a></div>
+      </div>
+    </section>
+
+    <!-- ───────── Opis i galeria ───────── -->
+    <section class="about wrap" data-node-id="2059:1482">
+      <h2 class="display">Trzy razy większy<br />niż Żurawia.</h2>
+
+      <div class="about__row">
+        <h3 class="bk-heading about__lead">Co wyróżnia<br />to miejsce.</h3>
+        <div class="about__body">
+          <p class="bk-body-lg">Duża sala, bar z naturalnym winem i stoły do dzielenia. Rano śniadania, wieczorem kolacje.</p>
+          <ol class="traits">
+            <li><span class="meta">01</span>Duża sala</li>
+            <li><span class="meta">02</span>Bar z naturalnym winem</li>
+            <li><span class="meta">03</span>Stoły do dzielenia</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <figure class="gallery__item">
+          <div class="bk-photo"><img src="assets/rano.jpg" alt="Chleb na zakwasie, jajko i ser na marmurowym stoliku" loading="lazy" /></div>
+          <figcaption><span class="meta">01</span><span class="bk-body">Rano: śniadania i chleb prosto z pieca.</span></figcaption>
+        </figure>
+        <figure class="gallery__item">
+          <div class="bk-photo"><img src="assets/dzien.jpg" alt="Lunchowe talerze na metalowym stoliku" loading="lazy" /></div>
+          <figcaption><span class="meta">02</span><span class="bk-body">W ciągu dnia: talerze do dzielenia.</span></figcaption>
+        </figure>
+        <figure class="gallery__item">
+          <div class="bk-photo"><img src="assets/wieczor.jpg" alt="Kieliszki z naturalnym winem na srebrnej tacy" loading="lazy" /></div>
+          <figcaption><span class="meta">03</span><span class="bk-body">Wieczorem: naturalne wino przy barze.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ───────── Menu tego lokalu ───────── -->
+    <section class="menu wrap" id="menu" data-node-id="2059:1493">
+      <h2 class="display">Na stole<br />w Browarach.</h2>
+
+      <div class="menu__grid">
+        <div class="menu__side">
+          <div class="tabs" role="tablist" aria-label="Menu">
+            <button class="tab" role="tab" id="tab-sniadania" aria-controls="panel-sniadania" aria-selected="true">Śniadania <sup>8 – 12</sup></button>
+            <button class="tab" role="tab" id="tab-kolacje" aria-controls="panel-kolacje" aria-selected="false" tabindex="-1">Kolacje <sup>17 – 22</sup></button>
+            <button class="tab" role="tab" id="tab-wino" aria-controls="panel-wino" aria-selected="false" tabindex="-1">Wino <sup>bar</sup></button>
+          </div>
+          <div class="menu__note">
+            <p class="caption">G gluten · L laktoza · J jaja · O orzechy</p>
+            <a class="bk-textlink" href="#">Zobacz całe menu</a>
+          </div>
+        </div>
+
+        <div class="menu__panels">
+          <ul class="dishes" role="tabpanel" id="panel-sniadania" aria-labelledby="tab-sniadania">
+            <li class="dish"><div><h3 class="dish__name">Tost z ricottą</h3><p class="bk-body">sezonowe owoce, miód</p><p class="caption">G L</p></div><p class="bk-product__price">32 zł</p></li>
+            <li class="dish"><div><h3 class="dish__name">Jajka po turecku</h3><p class="bk-body">jogurt, masło z chili, chleb na zakwasie</p><p class="caption">G L J</p></div><p class="bk-product__price">38 zł</p></li>
+            <li class="dish"><div><h3 class="dish__name">Granola Baken</h3><p class="bk-body">jogurt, owoce</p><p class="caption">O L</p></div><p class="bk-product__price">28 zł</p></li>
+            <li class="dish"><div><h3 class="dish__name">Kanapka z mortadelą</h3><p class="bk-body">pistacje, stracciatella</p><p class="caption">G L O</p></div><p class="bk-product__price">36 zł</p></li>
+            <li class="dish"><div><h3 class="dish__name">Cynamonka</h3><p class="bk-body">z pieca, do kawy</p><p class="caption">G L J</p></div><p class="bk-product__price">16 zł</p></li>
+            <li class="dish"><div><h3 class="dish__name">Chleb z masłem</h3><p class="bk-body">zakwas, masło solone</p><p class="caption">G L</p></div><p class="bk-product__price">14 zł</p></li>
+          </ul>
+
+          <!-- Pozycje przykładowe: w makiecie rozpisane są tylko śniadania -->
+          <ul class="dishes" role="tabpanel" id="panel-kolacje" aria-labelledby="tab-kolacje" hidden>
+            <li class="dish"><div><h3 class="dish__name">Burrata</h3><p class="bk-body">pomidory, oliwa, chleb na zakwasie</p><p class="caption">G L</p></div><p class="bk-product__price">42 zł</p></li>
+            <li class="dish"><div><h3 class="dish__name">Tatar wołowy</h3><p class="bk-body">żółtko, kapary, grzanka</p><p class="caption">G J</p></div><p class="bk-product__price">52 zł</p></li>
+            <li class="dish"><div><h3 class="dish__name">Pieczony kalafior</h3><p class="bk-body">tahini, zioła, orzechy laskowe</p><p class="caption">O</p></div><p class="bk-product__price">38 zł</p></li>
+            <li class="dish"><div><h3 class="dish__name">Makaron z ragù</h3><p class="bk-body">wołowina, parmezan</p><p class="caption">G L J</p></div><p class="bk-product__price">48 zł</p></li>
+            <li class="dish"><div><h3 class="dish__name">Ryba dnia</h3><p class="bk-body">palone masło, cytryna</p><p class="caption">L</p></div><p class="bk-product__price">64 zł</p></li>
+            <li class="dish"><div><h3 class="dish__name">Deska serów</h3><p class="bk-body">konfitura, orzechy, chleb</p><p class="caption">G L O</p></div><p class="bk-product__price">46 zł</p></li>
+          </ul>
+
+          <ul class="dishes" role="tabpanel" id="panel-wino" aria-labelledby="tab-wino" hidden>
+            <li class="dish"><div><h3 class="dish__name">Musujące</h3><p class="bk-body">pét-nat, kieliszek</p></div><p class="bk-product__price">28 zł</p></li>
+            <li class="dish"><div><h3 class="dish__name">Białe</h3><p class="bk-body">lekkie, mineralne, kieliszek</p></div><p class="bk-product__price">26 zł</p></li>
+            <li class="dish"><div><h3 class="dish__name">Pomarańczowe</h3><p class="bk-body">macerowane na skórkach, kieliszek</p></div><p class="bk-product__price">29 zł</p></li>
+            <li class="dish"><div><h3 class="dish__name">Czerwone</h3><p class="bk-body">soczyste, lekko schłodzone, kieliszek</p></div><p class="bk-product__price">27 zł</p></li>
+            <li class="dish"><div><h3 class="dish__name">Butelka dnia</h3><p class="bk-body">zapytaj przy barze</p></div><p class="bk-product__price">140 zł</p></li>
+            <li class="dish"><div><h3 class="dish__name">Bez alkoholu</h3><p class="bk-body">kombucha, musujący sok z winogron</p></div><p class="bk-product__price">22 zł</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── Rezerwacja ───────── -->
+    <section class="book" id="rezerwacja" data-node-id="2059:1543">
+      <div class="wrap book__grid">
+        <div class="book__text">
+          <h2 class="display">Zarezerwuj<br />stolik.</h2>
+          <div class="book__foot">
+            <p class="bk-body-lg">Grupa powyżej 7 osób, event albo coś nietypowego? Napisz do nas, znajdziemy miejsce.</p>
+            <div class="bk-linkrow bk-linkrow--tight"><a class="bk-textlink" href="mailto:browary@baken.pl">Wyślij zapytanie</a></div>
+          </div>
+        </div>
+
+        <!-- Miejsce na widget Mój Stolik. Formularz poniżej to makieta w stylu marki. -->
+        <form class="widget" id="widget" data-node-id="2059:1548">
+          <p class="meta widget__head"><span>Browary Warszawskie</span><span>Mój Stolik</span></p>
+          <div class="widget__fields">
+            <label class="field">
+              <span class="meta">Data</span>
+              <input type="date" id="w-date" name="date" required />
+            </label>
+            <label class="field">
+              <span class="meta">Godzina</span>
+              <select id="w-time" name="time">
+                <option>12:00</option><option>13:30</option><option>16:30</option>
+                <option selected>18:00</option><option>19:30</option><option>21:00</option>
+              </select>
+            </label>
+            <div class="field">
+              <span class="meta" id="w-guests-label">Liczba osób</span>
+              <div class="stepper" role="group" aria-labelledby="w-guests-label">
+                <button type="button" data-step="-1" aria-label="Mniej osób">−</button>
+                <output id="w-guests" aria-live="polite">2</output>
+                <button type="button" data-step="1" aria-label="Więcej osób">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="widget__foot">
+            <p class="bk-body-tight" id="w-summary">Stolik dla 2 osób, 18:00.</p>
+            <button class="bk-button widget__submit" type="submit">Zarezerwuj</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ───────── Eventy w tym lokalu ───────── -->
+    <section class="events wrap" id="eventy" data-node-id="2059:1551">
+      <div class="bk-photo events__photo" role="img" aria-label="Miejsce na zdjęcie sali lub eventu">
+        <span class="caption">Zdjęcie sali / eventu</span>
+      </div>
+      <div class="events__text">
+        <h2 class="display">Przestrzeń<br />na eventy.</h2>
+        <div class="events__foot">
+          <p class="bk-body-lg">Do [X] osób na siedząco, [Y] na stojąco. Kolacje firmowe, urodziny, śniadania prasowe, wynajem części lub całego lokalu.</p>
+          <div class="bk-linkrow bk-linkrow--tight"><a class="bk-textlink" href="mailto:browary@baken.pl?subject=Event%20w%20Browarach">Zapytaj o event</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── Pozostałe lokale ───────── -->
+    <section class="places" id="lokale" data-node-id="2059:1557">
+      <div class="wrap">
+        <h2 class="display">Trzy inne miejsca,<br />każde trochę inne.</h2>
+        <div class="places__grid">
+          <article class="bk-location">
+            <a class="bk-photo" href="#" tabindex="-1" aria-hidden="true"><img src="assets/lokale/zurawia.jpg" alt="" loading="lazy" /></a>
+            <h3 class="bk-heading bk-location__name">Żurawia</h3>
+            <p class="bk-body">Śródmieście · Żurawia 6/12</p>
+            <p class="bk-body bk-location__hours">pn – czw 8:00 – 22:00<br />pt – sob 8:00 – 23:00<br />nd 8:00 – 22:00</p>
+            <p class="bk-body">Bez rezerwacji, walk-in</p>
+            <div class="bk-linkrow"><a class="bk-textlink" href="#">Zobacz lokal</a></div>
+          </article>
+          <article class="bk-location">
+            <a class="bk-photo" href="#" tabindex="-1" aria-hidden="true"><img src="assets/lokale/ochota.png" alt="" loading="lazy" /></a>
+            <h3 class="bk-heading bk-location__name">Ochota</h3>
+            <p class="bk-body">Ochota · Filtrowa 64</p>
+            <p class="bk-body bk-location__hours">pn – czw 8:00 – 22:00<br />pt – sob 8:00 – 23:00<br />nd 8:00 – 22:00</p>
+            <p class="bk-body">Bez rezerwacji, walk-in</p>
+            <div class="bk-linkrow"><a class="bk-textlink" href="#">Zobacz lokal</a></div>
+          </article>
+          <article class="bk-location">
+            <a class="bk-photo" href="#" tabindex="-1" aria-hidden="true"><img src="assets/lokale/zoliborz.png" alt="" loading="lazy" /></a>
+            <h3 class="bk-heading bk-location__name">Żoliborz</h3>
+            <p class="bk-body">Żoliborz · Jana Jeziorańskiego 1</p>
+            <p class="bk-body bk-location__hours">pn – czw 8:00 – 22:00<br />pt – sob 8:00 – 23:00<br />nd 8:00 – 22:00</p>
+            <p class="bk-body">Bez rezerwacji, walk-in</p>
+            <div class="bk-linkrow"><a class="bk-textlink" href="#">Zobacz lokal</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ───────── Stopka ───────── -->
+  <footer class="foot" data-node-id="2059:1594">
+    <div class="wrap">
+      <img class="foot__logo" src="assets/baken-wordmark-black.svg" width="1138.5" height="256.503" alt="BAKEN" />
+      <div class="foot__row">
+        <div class="foot__links"><a href="#">Polityka prywatności</a><a href="#">Regulamin</a></div>
+        <p>Strona: we3studio</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="lokal.js"></script>
+</body>
+</html>

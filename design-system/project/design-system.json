@@ -1,0 +1,119 @@
+{
+ "v": 3,
+ "assetGroups": {
+  "Logos": {
+   "files": {
+    "baken-wordmark-black.svg": {
+     "blob": "7750619b2d02b5d67e2570ec5328a0fa",
+     "name": "baken-wordmark-black.svg",
+     "size": 1836,
+     "type": "image/svg+xml"
+    },
+    "baken-wordmark-white.svg": {
+     "blob": "46cf99b04d26f5fcee95544b840a0c27",
+     "name": "baken-wordmark-white.svg",
+     "size": 1836,
+     "type": "image/svg+xml"
+    }
+   },
+   "name": "Logos",
+   "order": [
+    "baken-wordmark-black.svg",
+    "baken-wordmark-white.svg"
+   ],
+   "tile": "l"
+  },
+  "Photography": {
+   "files": {
+    "chleb.jpg": {
+     "blob": "55a4d26bfd1a4bcf82b39eb159bacb06",
+     "name": "chleb.jpg",
+     "size": 331940,
+     "type": "image/jpeg"
+    },
+    "dzien.jpg": {
+     "blob": "1e60f67d2cd87443dacc6baa65938e69",
+     "name": "dzien.jpg",
+     "size": 186188,
+     "type": "image/jpeg"
+    },
+    "lokal.jpg": {
+     "blob": "bf3efbc5782ac4c56302d5785cea6cec",
+     "name": "lokal.jpg",
+     "size": 232060,
+     "type": "image/jpeg"
+    },
+    "rano.jpg": {
+     "blob": "989fbc2aa71c0ea7c2be91f1b1183e49",
+     "name": "rano.jpg",
+     "size": 176244,
+     "type": "image/jpeg"
+    },
+    "wieczor.jpg": {
+     "blob": "e7e126a06847ebd4538baf7a83be3214",
+     "name": "wieczor.jpg",
+     "size": 240881,
+     "type": "image/jpeg"
+    }
+   },
+   "name": "Photography",
+   "order": [
+    "rano.jpg",
+    "dzien.jpg",
+    "wieczor.jpg",
+    "lokal.jpg",
+    "chleb.jpg"
+   ],
+   "tile": "m"
+  },
+  "Icons": {
+   "name": "Icons",
+   "tile": "xs",
+   "order": [
+    "instagram.svg"
+   ],
+   "files": {
+    "instagram.svg": {
+     "name": "instagram.svg",
+     "blob": "89144aa15c9fa36a965f34c0a7963b04",
+     "size": 1347,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "createdOnFiles": {
+  "at": "2026-11-17T08:32:20Z",
+  "v": 1
+ },
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "groups": [
+  "Logos",
+  "Icons",
+  "Photography"
+ ],
+ "lastChange": {
+  "by": "Patryk",
+  "at": "2026-12-01T16:36:39Z",
+  "via": "Figma · BAKEN (Copy)",
+  "note": "Re-sync ze strony głównej i strony lokalu: linki i nawigacja w Regular, display-1 z interlinią 0.9, linie rule w kartach, stopka na stone, 7 nowych komponentów strony lokalu, ikona Instagrama."
+ },
+ "layout": "files",
+ "libraries": [
+  {
+   "name": "react",
+   "version": "18"
+  },
+  {
+   "name": "react-dom",
+   "version": "18"
+  }
+ ],
+ "namespace": "BAKEN",
+ "sections": {},
+ "title": "BAKEN"
+}

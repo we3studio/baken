@@ -1,0 +1,154 @@
+/* BAKEN — podstrona „O nas”. Figma „BAKEN (Copy)”, ramka 2150:5568 (1440 px).
+   Bazuje na strona-glowna.css (tokeny, nawigacja, stopka, .section, .display, .photo). */
+
+/* Nawigacja jest przyklejona od początku, więc treść zaczyna się pod nią */
+.page-onas main { padding-top: 61px; } /* wysokość białej nawigacji */
+.page-onas .nav__links [aria-current="page"] { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Hero (2150:5582) ── */
+.onas-hero__head { display: flex; flex-direction: column; gap: 40px; }
+.onas-hero__title {
+  font-weight: 400;
+  font-size: clamp(64px, 11.111vw, 160px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.onas-hero__intro { display: flex; flex-direction: column; gap: 20px; width: min(666px, 100%); margin-left: auto; line-height: 1.45; }
+.onas-hero__lead { font-size: 24px; letter-spacing: -0.004em; }
+.onas-hero__body { font-size: 14px; letter-spacing: -0.01em; }
+
+.onas-photos { display: grid; grid-template-columns: 440fr 900fr; gap: var(--gap); align-items: start; }
+.onas-photos__small { display: flex; flex-direction: column; gap: 40px; margin: 0; }
+.onas-photos__small .body { display: flex; flex-direction: column; gap: 40px; font-size: 14px; line-height: 1.45; }
+.onas-photos__img--small { aspect-ratio: 440 / 471; }
+/* Maksyma (2189:2894): 48 px wersalikami w dwóch liniach, pod spodem dopisek; od tekstu wyżej
+   dzieli ją odstęp .body (desktop 40 px, mobile 48 px) */
+.maksyma { display: flex; flex-direction: column; gap: 8px; }
+.maksyma__big { font-size: 48px; line-height: .9; text-transform: uppercase; }
+.maksyma__small { font-size: 14px; line-height: 1.45; }
+.onas-photos__img--big { justify-self: end; width: min(664px, 100%); aspect-ratio: 664 / 916; }
+
+/* ── Historia: oś czasu przewijana w bok (2150:5600); w makiecie trzecia karta wychodzi poza kadr ── */
+.timeline {
+  display: flex;
+  gap: var(--gap);
+  margin: 0 calc(-1 * var(--pad)) 0 0;
+  padding: 0 var(--pad) 0 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.timeline::-webkit-scrollbar { display: none; }
+.milestone {
+  position: relative;
+  flex: 0 0 min(552px, 85vw);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scroll-snap-align: start;
+}
+/* pionowa linia po prawej stronie karty, 552 px wysokości jak w makiecie */
+.milestone::after { content: ""; position: absolute; top: 1px; right: 0; width: 1px; height: 552px; background: var(--rule); }
+.milestone__head { display: flex; flex-direction: column; gap: 8px; min-height: 152px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.milestone__year { font-size: clamp(48px, 5.556vw, 80px); line-height: 0.9; letter-spacing: -0.01em; text-transform: uppercase; }
+.milestone__name { font-weight: 400; font-size: 22px; line-height: 1; }
+.milestone__text { min-height: 46px; font-size: 14px; line-height: 1.45; }
+.milestone__foto { margin-top: 24px; aspect-ratio: 16 / 9; }
+
+/* Przewijanie osi czasu scrollem strony: sekcja jest wyższa o drogę, jaką karty mają przejechać w bok,
+   a jej treść stoi przypięta pod nawigacją (klasa i wysokość ustawiane w o-nas.js) */
+.historia.is-pinned .historia__pin { position: sticky; top: 61px; height: calc(100vh - 61px); overflow: hidden; justify-content: space-between; } /* tytuł u góry, karty 40 px nad dołem ekranu */ /* cały ekran pod nawigacją: następna sekcja nie wchodzi, dopóki karty jadą */
+.historia.is-pinned .timeline { overflow: visible; scroll-snap-type: none; will-change: transform; }
+
+/* ── Dostawcy (2150:5627) ── */
+.onas-dostawcy { padding-inline: 48px; }
+.dostawcy { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
+.dostawca { display: flex; flex-direction: column; min-width: 0; }
+.dostawca__foto { height: 200px; margin-bottom: 16px; }
+.dostawca__name { font-weight: 400; font-size: 22px; line-height: 1; }
+.dostawca__what { margin-top: 4px; font-size: 14px; line-height: 1.45; }
+
+/* ── Prasa (2150:5660) ── */
+.prasa { padding: var(--pad); }
+.prasa__logos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.prasa__logos li { display: flex; align-items: center; justify-content: center; height: 160px; }
+.prasa__logos img { width: auto; max-width: 80%; height: auto; }
+
+/* Elementy tylko dla mobile / tylko dla desktopu */
+.onas-m, .prasa__logos li.onas-m { display: none; }
+
+/* ── Mniejsze ekrany ── */
+@media (max-width: 1200px) {
+  .dostawcy { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
+}
+/* ── Mobile: Figma „O nas · mobile” 2187:2358 (390 px) ──
+   Siatka, nawigacja i stopka mobile są wspólne (strona-glowna.css, .m-ok). Karty w karuzelach mają
+   szerokość 3 kolumn (var(--span3), 259,5 px przy 390), więc kolejna wystaje i zachęca do przesunięcia. */
+@media (max-width: 999px) {
+  .page-onas .onas-m { display: inline; }
+
+  .page-onas main { padding-top: 56px; }
+
+  /* Hero (2187:2366) */
+  .onas-hero { gap: 24px; }
+  .onas-hero__head { gap: 80px; }
+  .onas-hero__title { font-size: 96px; line-height: .88; letter-spacing: -0.03em; }
+  .onas-hero__intro { width: 100%; margin-left: 0; gap: 24px; }
+  .onas-hero__lead { font-size: 20px; line-height: 1.3; letter-spacing: -0.005em; }
+  .onas-hero__body { font-size: 14px; line-height: 1.45; letter-spacing: -0.005em; }
+  /* Kolejność jak w projekcie: duże zdjęcie, tekst z maksymą, drugie zdjęcie */
+  .onas-photos { display: flex; flex-direction: column; gap: 24px; }
+  .onas-photos__small { display: contents; }
+  .onas-photos__img--big { order: 1; width: 100%; height: 480px; aspect-ratio: auto; }
+  .onas-photos__small .body { order: 2; gap: 48px; padding-top: 8px; font-size: 14px; letter-spacing: -0.005em; }
+  .onas-photos__img--small { order: 3; width: 100%; height: 480px; aspect-ratio: auto; }
+
+  /* Historia (2187:2381): oś czasu przesuwana palcem, karta na 3 kolumny */
+  .historia__pin.section { gap: 40px; }
+  .timeline {
+    gap: var(--gap);
+    margin: 0 calc(-1 * var(--pad));
+    padding: 0 var(--pad);
+    scroll-padding-inline: var(--pad);
+  }
+  .milestone { flex: 0 0 var(--span3); gap: 8px; }
+  .milestone::after { display: none; }
+  .milestone__head { min-height: 0; }
+  .milestone__year { font-size: 48px; line-height: .9; letter-spacing: -0.03em; }
+  .milestone__name { font-size: 18px; line-height: 1.25; letter-spacing: -0.005em; }
+  .milestone__text { min-height: 0; }
+  .milestone__foto { margin-top: 24px; aspect-ratio: 259.5 / 146; }
+
+  /* Dostawcy (2187:2407): karuzela, karta na 3 kolumny */
+  .onas-dostawcy { gap: 40px; padding: 24px var(--pad); }
+  .dostawcy {
+    display: flex;
+    gap: var(--gap);
+    margin: 0 calc(-1 * var(--pad));
+    padding: 0 var(--pad);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+  }
+  .dostawcy::-webkit-scrollbar { display: none; }
+  .dostawca { flex: 0 0 var(--span3); scroll-snap-align: start; }
+  .dostawca__foto { height: auto; aspect-ratio: 259.5 / 205; margin-bottom: 10px; }
+  .dostawca__name { font-size: 20px; line-height: 1.2; letter-spacing: -0.005em; }
+  .dostawca__what { margin-top: 6px; }
+
+  /* Prasa (2187:2439): pola 110 × 68,75, po 3 w rzędzie, wyśrodkowane */
+  .prasa { padding: 24px var(--pad); }
+  .prasa__logos { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 10px; row-gap: 0; }
+  .prasa__logos li { width: 110px; height: 68.75px; }
+  .prasa__logos li.onas-m { display: flex; }
+  .prasa__logos img { max-width: none; height: auto; }
+  .prasa__logos li:nth-child(1) img { width: 51.893px; }
+  .prasa__logos li:nth-child(2) img { width: 73.906px; }
+  .prasa__logos li:nth-child(3) img { width: 48.014px; }
+  .prasa__logos li:nth-child(4) img { width: 73.906px; }
+  .prasa__logos li:nth-child(5) img { width: 64.453px; }
+
+}

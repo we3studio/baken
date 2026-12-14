@@ -1,0 +1,210 @@
+/* BAKEN — podstrona „Eventy & Catering”. Figma „BAKEN (Copy)”, ramka 2099:1604 (1440 px).
+   Bazuje na strona-glowna.css (tokeny, nawigacja, stopka, .section, .display, .photo, .link, .lokal). */
+
+.page-eventy .nav__links [aria-current="page"] { text-decoration: underline; text-underline-offset: 3px; }
+/* Nawigacja przyklejona od początku: na hero przezroczysta i biała, po przewinięciu białe tło i czarny tekst */
+.nav--fix { transition: background-color .25s ease, color .25s ease, border-color .25s ease; }
+.nav--fix:not(.is-solid):not(.is-sub-open):not(.is-open) { background: transparent; color: var(--paper); border-bottom-color: transparent; }
+.link--light { color: var(--paper); } /* podkreślenie bierze kolor tekstu */
+.lead { font-size: 24px; line-height: 1.45; letter-spacing: -0.004em; }
+
+/* ── Hero (2099:1605): zdjęcie z paralaksą jak na stronie głównej ── */
+.ev-hero { min-height: 640px; }
+.ev-hero__shade { position: absolute; inset: 0 0 auto; height: 180px; background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,0)); }
+.ev-hero__title {
+  position: absolute;
+  top: 103px;
+  left: var(--pad);
+  right: var(--pad);
+  max-width: 1326px;
+  font-weight: 400;
+  font-size: clamp(48px, 8.889vw, 128px);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+.ev-hero__foot { position: absolute; left: var(--pad); right: var(--pad); bottom: 40px; display: flex; flex-direction: column; gap: 40px; }
+.ev-hero__foot p { max-width: 657px; font-size: 14px; line-height: 1.45; }
+.ev-hero__foot .linkrow { gap: 24px; }
+
+/* ── Catering (2150:5922) ── */
+.ev-catering { gap: 40px; }
+.ev-catering__row { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--gap); }
+.ev-catering__text { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; max-width: 666px; }
+.ev-catering__photos { display: flex; gap: 26px; align-items: flex-start; flex: 0 1 666px; }
+.ev-catering__photos .photo { flex: 1 1 0; }
+.ev-catering__a { aspect-ratio: 320 / 336; }
+.ev-catering__b { aspect-ratio: 320 / 512; }
+
+/* ── Eventy i spotkania (2150:6198) ── */
+.ev-okazje__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.ev-okazje__side { display: flex; flex-direction: column; justify-content: space-between; gap: 64px; }
+.ev-okazje__list { border-top: 1px solid var(--rule); }
+.ev-okazje__list li { border-bottom: 1px solid var(--rule); }
+.okazja {
+  display: block;
+  width: 100%;
+  padding: 16px 0;
+  border: 0;
+  background: none;
+  font-size: 32px;
+  line-height: 1.2;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: .2;
+  transition: opacity .2s ease;
+}
+.okazja[aria-pressed="true"] { opacity: 1; }
+.ev-okazje__info { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.ev-okazje__text { font-size: 22px; line-height: 1.3; }
+.ev-okazje__foto { aspect-ratio: 670 / 592; }
+.ev-okazje__stack { position: absolute; inset: 0; transition: transform .7s cubic-bezier(.65, 0, .35, 1); will-change: transform; }
+.ev-okazje__stack img { position: relative; inset: auto; width: 100%; height: 100%; object-fit: cover; }
+
+/* ── Gdzie zorganizujesz event (2150:5967) ── */
+.ev-lokale__body { display: flex; flex-direction: column; gap: 40px; }
+.ev-lokale .grid4 { gap: 24px; }
+.ev-u-ciebie { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-top: 40px; }
+.ev-u-ciebie__foto { height: 430px; }
+/* 2163:1977: tytuł, opis 14 px i linki zaraz pod nim (bez linii nad linkami) */
+.ev-u-ciebie__body { display: flex; flex-direction: column; align-items: flex-start; gap: 36px; }
+.ev-u-ciebie__top { align-self: stretch; display: flex; flex-direction: column; gap: 16px; }
+.ev-u-ciebie__title { padding-bottom: 9px; border-bottom: 1px solid var(--rule); font-weight: 400; font-size: 32px; line-height: .9; text-transform: uppercase; }
+.ev-u-ciebie__text { max-width: 438px; font-size: 14px; line-height: 1.3; }
+.ev-u-ciebie__links { gap: 24px; }
+
+/* ── Galeria (2150:6137): pas 4 × 3 w jednym rzędzie; pierwsze cztery zdjęcia ciasno, reszta w kaflach 440 × 440 ── */
+.ev-galeria { display: flex; flex-direction: column; gap: var(--section); padding-top: var(--pad); padding-bottom: 40px; }
+.ev-galeria__head { display: flex; justify-content: space-between; align-items: flex-end; padding-inline: var(--pad); }
+.ev-galeria__arrows { position: relative; flex: none; width: 68px; height: 34px; }
+.ev-galeria__btn { position: absolute; top: 0; display: flex; align-items: flex-start; width: 50%; height: 100%; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; transition: opacity .25s ease; }
+.ev-galeria__btn svg { display: block; overflow: visible; }
+.ev-galeria__btn--prev { left: 0; justify-content: flex-start; }
+.ev-galeria__btn--next { right: 0; justify-content: flex-end; }
+.ev-galeria__btn:disabled { opacity: .2; cursor: default; }
+.ev-galeria__track {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap);
+  padding: 0 var(--pad) 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+}
+.ev-galeria__track::-webkit-scrollbar { display: none; }
+.ev-galeria__track.is-dragging { cursor: grabbing; }
+.kafel { flex: none; }
+.kafel img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.kafel--h { width: 440px; height: 330px; }
+.kafel--v { width: 330px; height: 440px; }
+/* Wszystkie zdjęcia w jednym rzędzie, wyrównane do góry, ze stałym odstępem var(--gap) z .ev-galeria__track.
+   (Klasy kafel--cell / kafel--row z siatki makiety nie zmieniają już układu.) */
+
+/* ── Brief (2101:1796) ── */
+.ev-brief__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+.ev-brief__contact { display: flex; flex-direction: column; gap: 40px; max-width: 437px; }
+.ev-osoba { display: flex; gap: 16px; font-size: 14px; line-height: 1.45; }
+.ev-osoba img { flex: none; width: 64px; height: 64px; object-fit: cover; }
+.ev-form { display: flex; flex-direction: column; gap: 16px; flex: 0 1 670px; padding: 24px; background: var(--stone); }
+
+
+/* ── Mniejsze ekrany ── */
+@media (max-width: 1200px) {
+  .ev-brief__row { flex-direction: column; align-items: stretch; }
+  .ev-form { flex-basis: auto; }
+}
+@media (max-width: 900px) {
+  .ev-catering__row, .ev-okazje__row, .ev-u-ciebie { display: flex; flex-direction: column; align-items: stretch; }
+  .ev-catering__photos { flex-basis: auto; }
+  .okazja { font-size: 24px; }
+  .ev-u-ciebie__foto { height: auto; aspect-ratio: 4 / 3; }
+  .ev-hero__foot { bottom: 24px; }
+}
+@media (max-width: 640px) {
+  .ev-form { padding: 16px; }
+  .kafel--h { width: 300px; height: 225px; }
+  .kafel--v { width: 225px; height: 300px; }
+  .ev-galeria { gap: 48px; }
+}
+
+/* ── Mobile: Figma „Eventy & Catering · mobile” 2186:2386 (390 px) ──
+   Siatka 4 × (margines 20, rynna 12), nawigacja i stopka ze strona-glowna.css (.m-ok).
+   Formularz zostaje w wyglądzie z desktopu; na mobile zmienia się tylko układ pól (jedna kolumna). */
+@media (max-width: 999px) {
+  .page-eventy .display br { display: none; }
+  .page-eventy .nav__btn-m { order: -1; } /* w tym projekcie Zarezerwuj stoi przed ikoną menu */
+
+  /* Hero (2186:2387): pełna wysokość ekranu (prośba z 9.12; w Figmie 720 px), treść przy dolnej krawędzi */
+  .ev-hero { height: 100vh; height: 100svh; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding: 24px var(--pad); }
+  .ev-hero__shade { inset: 0; height: auto; background: linear-gradient(rgba(0,0,0,.4) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 50%, rgba(0,0,0,.65) 100%); }
+  .ev-hero__title, .ev-hero__foot { position: relative; inset: auto; }
+  .ev-hero__title { font-size: 44px; line-height: .92; letter-spacing: -0.025em; }
+  .ev-hero__foot { gap: 36px; }
+  .ev-hero__foot p { max-width: none; letter-spacing: -0.005em; }
+  .ev-hero__foot .linkrow { gap: 20px; }
+
+  /* Catering (2186:2400): zdjęcia na 2 + 2 kolumny */
+  .ev-catering { gap: 16px; }
+  .ev-catering__row { gap: 32px; }
+  .ev-catering__text { gap: 36px; max-width: none; }
+  .ev-catering .lead { font-size: 18px; line-height: 1.3; letter-spacing: -0.005em; }
+  .ev-catering__photos { gap: var(--gap); }
+  .ev-catering__a { aspect-ratio: 169 / 178; }
+  .ev-catering__b { aspect-ratio: 169 / 270; }
+
+  /* Eventy i spotkania (2186:2407): lista, zdjęcie, opis */
+  .ev-okazje { gap: 40px; }
+  .ev-okazje__row { gap: 24px; }
+  .ev-okazje__side { display: contents; }
+  .ev-okazje__list { order: 1; }
+  .ev-okazje__foto { order: 2; aspect-ratio: auto; height: 300px; }
+  .ev-okazje__info { order: 3; gap: 32px; }
+  .okazja { padding: 12px 0; font-size: 22px; line-height: 1; letter-spacing: -0.02em; }
+  .ev-okazje__text { max-width: var(--span3); font-size: 18px; line-height: 1.3; letter-spacing: -0.005em; }
+
+  /* Gdzie zorganizujesz event (2186:2426): karuzela lokali, karta na 3 kolumny */
+  .ev-lokale.section { gap: 40px; padding: 24px 0; }
+  .ev-lokale > .display { padding-inline: var(--pad); }
+  .ev-lokale__body { gap: 24px; }
+  .ev-lokale .grid4 {
+    display: flex;
+    gap: var(--gap);
+    padding: 0 var(--pad);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+  }
+  .ev-lokale .grid4::-webkit-scrollbar { display: none; }
+  .ev-lokale .lokal { flex: 0 0 var(--span3); scroll-snap-align: start; }
+  .ev-lokale .lokal__foto { height: auto; aspect-ratio: 259.5 / 347; }
+  .ev-lokale .lokal__name { min-height: 57px; font-size: 24px; line-height: 1; letter-spacing: -0.02em; } /* 2 linie + 8 px + linia */
+  .ev-u-ciebie { gap: 16px; padding: 20px var(--pad) 0; }
+  .ev-u-ciebie__foto { height: 240px; aspect-ratio: auto; }
+  .ev-u-ciebie__body { gap: 32px; }
+  .ev-u-ciebie__top { gap: 12px; }
+  .ev-u-ciebie__title { padding-bottom: 0; border-bottom: 0; font-size: 24px; line-height: 1; letter-spacing: -0.02em; }
+  .ev-u-ciebie__text { font-size: 14px; line-height: 1.45; letter-spacing: -0.005em; }
+  .ev-u-ciebie__links { gap: 20px; padding-top: 0; border-top: 0; }
+
+  /* Z ostatnich eventów (2186:2484): pas przewijany palcem, bez strzałek; kadry na 3 i 2 kolumny */
+  .ev-galeria { gap: 40px; padding: 24px 0; }
+  .ev-galeria__head { padding-inline: var(--pad); }
+  .ev-galeria__head .display { flex: 1; min-width: 0; }
+  .ev-galeria__arrows { display: none; }
+  .ev-galeria__track { padding: 0 var(--pad); scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); }
+  .kafel { scroll-snap-align: start; }
+  .kafel--h { width: var(--span3); height: auto; aspect-ratio: 259.5 / 195; }
+  .kafel--v { width: var(--span2); height: auto; aspect-ratio: 169 / 225; }
+
+  /* Brief (2186:2497): nagłówek, opis, formularz, osoba kontaktowa pod formularzem */
+  .ev-brief { gap: 16px; }
+  .ev-brief__row { gap: 24px; }
+  .ev-brief__contact { display: contents; }
+  .ev-brief__contact .body { order: 1; margin-bottom: 16px; font-size: 18px; line-height: 1.3; letter-spacing: -0.005em; }
+  .ev-form { order: 2; }
+  .ev-osoba { order: 3; align-items: center; gap: 12px; }
+  .ev-osoba img { width: 48px; height: 48px; }
+}

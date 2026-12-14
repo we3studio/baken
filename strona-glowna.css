@@ -1,0 +1,967 @@
+/* BAKEN — strona główna, design v1 (Copenhagen editorial)
+   Źródło: Figma „BAKEN (Copy)”, ramka 2082:2676 (1440 px). Tokeny jak w lokal.css. */
+
+:root {
+  --ink: #000000;
+  --paper: #ffffff;
+  --stone: #f4f2ee;
+  --stone-soft: #faf9f7; /* najechanie; zaznaczenie ma pełny --stone */
+  --rule: #e4e1db;
+  --signal: #0000ff;
+  --error: #b00020;
+
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --pad: 40px;      /* margines strony */
+  --gap: 20px;      /* rynna siatki */
+  --section: 120px; /* odstęp w sekcji */
+  --sky-h: 118px;   /* nieboskłon nad zdjęciami pór dnia */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* ── Wspólne ── */
+.section { display: flex; flex-direction: column; gap: var(--section); padding: var(--pad); scroll-margin-top: 60px; }
+.section--rule { border-top: 1px solid var(--rule); }
+.section--stone { background: var(--stone); }
+
+.display {
+  font-weight: 400;
+  font-size: clamp(40px, 5.556vw, 80px);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.body { font-size: 14px; line-height: 1.45; }
+
+.photo { position: relative; display: block; overflow: hidden; background: var(--stone); }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+
+.linkrow { display: flex; flex-wrap: wrap; gap: 20px; }
+.linkrow--wide { gap: 32px; }
+/* Jeden styl dla wszystkich linków-przycisków (Zobacz lokal, Rezerwacja, Wyślij zapytanie, Przejdź do sklepu…) */
+/* Podkreślenie to tło 1 px w kolorze tekstu: na hover odjeżdża w prawo, po zjechaniu kursora wraca od lewej.
+   (Pozycja tła nie ma przejścia, więc przeskakuje od razu; animuje się tylko szerokość.) */
+.link {
+  display: inline-block;
+  padding-bottom: 4px;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: normal;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 100% 1px;
+  transition: background-size .45s cubic-bezier(.65, 0, .35, 1);
+}
+.link:hover, .link:focus-visible { background-position: 100% 100%; background-size: 0 1px; }
+.plain:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.btn {
+  display: inline-flex;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 100px;
+  background: var(--signal);
+  color: var(--paper);
+  font-size: 10px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity .2s ease;
+}
+.btn:hover { opacity: .85; }
+.btn--lg { padding: 12px 20px; font-size: 12px; align-self: flex-start; }
+
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+
+/* ── Nawigacja ──
+   .nav--hero (2082:2929): biała, leży na zdjęciu i odjeżdża razem z nim.
+   .nav--sticky (2150:6545): biała belka z linią, wyjeżdża z góry po przewinięciu poza nawigację z hero. */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px var(--pad);
+  font-size: 12px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.nav--hero {
+  position: absolute; inset: 0 0 auto; z-index: 10;
+  color: var(--paper);
+  border-bottom: 1px solid transparent;
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+/* Po najechaniu (albo fokusie z klawiatury) belka w hero dostaje białe tło i czarne teksty, jak przyklejona */
+@media (hover: hover) {
+  .nav--hero:hover { background: var(--paper); color: var(--ink); border-bottom-color: var(--rule); }
+}
+.nav--hero:has(:focus-visible) { background: var(--paper); color: var(--ink); border-bottom-color: var(--rule); }
+.nav--sticky {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+  transform: translateY(-100%);
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+}
+.nav--sticky.is-visible { transform: none; }
+.nav .btn { font-size: 12px; } /* Zarezerwuj w belce tej samej wielkości co linki */
+.nav__end { display: flex; align-items: center; gap: 44px; }
+.nav__logo { font-size: 22px; line-height: normal; letter-spacing: 0.4px; text-transform: none; }
+.nav__right { display: flex; align-items: center; gap: 32px; }
+.nav__links { display: flex; gap: 24px; white-space: nowrap; }
+.nav__links a:hover, .nav__lang:hover { text-decoration: underline; text-underline-offset: 3px; }
+.nav__toggle { display: none; background: none; border: 0; padding: 0; cursor: pointer; text-transform: uppercase; font-size: 12px; }
+
+/* ── Submenu Lokale (2172:2558, hover 2172:2224) ──
+   Pasek 4 kafli pod nawigacją; kafel pod kursorem rozszerza się do połowy szerokości.
+   Gdy submenu jest otwarte, nawigacja jest biała, a reszta strony przyciemniona (.dim). */
+.has-sub { position: static; }
+.nav.is-sub-open { background: var(--paper); color: var(--ink); border-bottom-color: var(--rule); }
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 0;
+  background: transparent; /* bez białego tła pod kaflami, gdy zjeżdżają kurtyną */
+  text-transform: uppercase;
+  opacity: 0;
+  visibility: hidden;
+  /* przy zamykaniu kontener czeka, aż kafle się zwiną (0,3 s + 3 × 30 ms), dopiero potem znika */
+  transition: opacity .1s ease .4s, visibility 0s linear .5s;
+}
+.nav.is-sub-open .submenu { opacity: 1; visibility: visible; transition: opacity 0s, visibility 0s; }
+.submenu__tile {
+  position: relative;
+  flex: 1 1 0%;
+  min-width: 0;
+  height: 380px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  overflow: hidden;
+  color: var(--paper);
+}
+.submenu__tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.submenu__tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, .8) 100%),
+    rgba(0, 0, 0, .15);
+}
+.submenu__text, .submenu__cta { position: relative; z-index: 1; }
+.submenu__text { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.submenu__area { font-size: 11px; line-height: 1.4; letter-spacing: 0.06em; white-space: nowrap; }
+.submenu__name { font-size: 20px; line-height: 1.05; }
+.submenu__cta {
+  flex: none;
+  font-size: 14px;
+  line-height: 1.4;
+  text-transform: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+}
+/* Animacja submenu Lokale.
+   --sub-hover: jedna krzywa i czas dla wszystkiego, co reaguje na kursor (szerokość, nazwa, przygaszenie, zoom).
+   --sub-curtain: krzywa kurtyny przy otwieraniu i zwijaniu. */
+.submenu {
+  --sub-hover: .35s cubic-bezier(.2, .7, .2, 1);
+  --sub-curtain: cubic-bezier(.65, 0, .35, 1);
+}
+.submenu__tile:nth-child(1) { --i: 0; }
+.submenu__tile:nth-child(2) { --i: 1; }
+.submenu__tile:nth-child(3) { --i: 2; }
+.submenu__tile:nth-child(4) { --i: 3; }
+
+/* Stan zamknięty i zwijanie: kafle chowają się kurtyną do góry w odwrotnej kolejności (od prawej, co 30 ms), bez czekania na start */
+.submenu__tile {
+  clip-path: inset(0 0 100% 0);
+  transition: flex var(--sub-hover), clip-path .3s var(--sub-curtain) calc((3 - var(--i)) * 30ms);
+}
+.submenu__tile img {
+  translate: 0 -24px;
+  scale: 1.12;
+  transition: translate .3s var(--sub-curtain) calc((3 - var(--i)) * 30ms), scale .3s ease;
+}
+.submenu__text { opacity: 0; transform: translateY(16px); transition: opacity .15s ease, transform .15s ease; }
+.submenu__tile::after { transition: background-color var(--sub-hover); }
+
+/* Otwieranie: kurtyna od góry co 40 ms, a zdjęcie zjeżdża razem z nią o 24 px i się oddala */
+.nav.is-sub-open .submenu__tile {
+  clip-path: inset(0 0 0 0);
+  transition: flex var(--sub-hover), clip-path .45s var(--sub-curtain) calc(var(--i) * 40ms);
+}
+.nav.is-sub-open .submenu__tile img {
+  translate: 0 0;
+  scale: 1;
+  transition: translate .45s var(--sub-curtain) calc(var(--i) * 40ms), scale .6s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * 40ms);
+}
+.nav.is-sub-open .submenu__text {
+  opacity: 1;
+  transform: none;
+  transition: opacity .3s ease calc(var(--i) * 40ms + 120ms), transform .35s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * 40ms + 120ms);
+}
+
+/* Kafel pod kursorem: szerszy o 25%, większa nazwa, „Zobacz lokal” po prawej, reszta przygasa.
+   (W makiecie 2172:2224 kafel rozwija się do połowy ekranu z nazwą 44 px; tu łagodniej, na życzenie.) */
+.submenu__name { transition: font-size var(--sub-hover); }
+.submenu__cta { transition: opacity var(--sub-hover), transform var(--sub-hover); }
+.submenu__tile.is-active { flex-grow: 1.25; }
+.submenu__tile.is-active .submenu__name { font-size: 24px; }
+.submenu__tile.is-active .submenu__cta { opacity: 1; transform: none; transition-delay: .08s; }
+.nav.is-sub-open .submenu__tile.is-active img {
+  scale: 1.04;
+  transition: translate .45s var(--sub-curtain) calc(var(--i) * 40ms), scale var(--sub-hover);
+}
+.submenu:has(.is-active) .submenu__tile:not(.is-active)::after { background-color: rgba(0, 0, 0, .4); }
+@media (prefers-reduced-motion: reduce) {
+  .submenu__tile, .nav.is-sub-open .submenu__tile { clip-path: none; }
+  .submenu__tile img { translate: none; scale: none; }
+  .submenu__text { opacity: 1; transform: none; }
+}
+
+.dim {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background: rgba(0, 0, 0, .6);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility 0s linear .25s;
+}
+.dim.is-visible { opacity: 1; visibility: visible; transition-delay: 0s; }
+
+/* ── Hero (2082:2677) ── */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh; /* pierwszy ekran na całą wysokość okna */
+  min-height: 520px;
+  width: 100%;
+  overflow: hidden;
+  color: var(--paper);
+  background: #1a120c;
+}
+.hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero__bg--video { pointer-events: none; }
+.hero__bg { will-change: transform; }
+/* Pozycje z makiety: znak 262.5 / 486.5, 1138.5 × 256.5 w ramce 1440 × 825 */
+.hero__wordmark {
+  position: absolute;
+  right: 2.674%;
+  bottom: 82px;
+  width: 79.06%;
+  line-height: 0;
+}
+.hero__wordmark img { width: 100%; height: auto; }
+.hero__places {
+  position: absolute;
+  right: 2.674%; /* prawa krawędź jak u napisu BAKEN */
+  bottom: 30px;
+  display: flex;
+  gap: 80px;
+  text-transform: uppercase;
+}
+.hero__places a { display: flex; flex-direction: column; gap: 6px; white-space: nowrap; }
+.hero__places span { font-size: 10px; }
+.hero__places strong { font-weight: 500; font-size: 14px; }
+.hero__places strong {
+  padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 1px;
+  transition: background-size .45s cubic-bezier(.65, 0, .35, 1);
+}
+/* adresy w hero nie mają podkreślenia na stałe: na hover kreska wjeżdża od lewej */
+.hero__places a:hover strong, .hero__places a:focus-visible strong { background-position: 0 100%; background-size: 100% 1px; }
+
+/* Wejście hero po załadowaniu strony: zdjęcie lekko się oddala, napis BAKEN wysuwa się zza dolnej krawędzi,
+   potem po kolei adresy lokali (co 80 ms) i na końcu nawigacja. Przy ograniczonym ruchu animacje są wyłączone globalnie. */
+@keyframes hero-settle { from { scale: 1.08; } }
+@keyframes hero-rise { from { transform: translateY(105%); } }
+@keyframes hero-up { from { opacity: 0; transform: translateY(14px); } }
+@keyframes hero-fade { from { opacity: 0; } }
+.hero__bg { animation: hero-settle 1.8s cubic-bezier(.16, 1, .3, 1) both; }
+.hero__wordmark { overflow: hidden; }
+.hero__wordmark img { animation: hero-rise 1.1s cubic-bezier(.16, 1, .3, 1) .15s both; }
+.hero__places li { animation: hero-up .7s cubic-bezier(.16, 1, .3, 1) both; }
+.hero__places li:nth-child(1) { animation-delay: .6s; }
+.hero__places li:nth-child(2) { animation-delay: .68s; }
+.hero__places li:nth-child(3) { animation-delay: .76s; }
+.hero__places li:nth-child(4) { animation-delay: .84s; }
+.nav--hero { animation: hero-fade .6s ease .9s both; }
+
+/* ── Koncept (2082:2709) ── */
+.koncept__tresc { display: flex; flex-direction: column; gap: var(--section); }
+.koncept__title { max-width: 981px; }
+.koncept__row { display: flex; gap: 24px; align-items: flex-start; }
+.koncept__lead { flex: 0 0 438px; font-size: 24px; line-height: 1.45; letter-spacing: -0.004em; }
+.koncept__body { flex: 0 1 860px; display: flex; flex-direction: column; gap: 64px; }
+.koncept__cols { display: flex; gap: 24px; font-size: 14px; line-height: 1.45; }
+.koncept__cols p { flex: 1 1 0; }
+
+/* Rytm dnia (2082:2722) — klasy .sky/.sun/.sun__* obsługuje sun-arc.js */
+.rytm { display: flex; flex-direction: column; }
+.sky { position: relative; height: var(--sky-h); }
+.sky__clip { position: absolute; inset: 0; overflow: hidden; }
+.sky__horizon { position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; }
+.sun {
+  --moon: 0;
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  will-change: transform;
+}
+.sun__time { font-weight: 500; font-size: 12px; line-height: 15px; text-transform: uppercase; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sun__dot {
+  width: 16px;
+  height: 16px;
+  --sx: calc(30px - 16px * var(--moon));
+  --sy: calc(8px - 4px * var(--moon));
+  -webkit-mask: radial-gradient(circle 7px at var(--sx) var(--sy), transparent 98%, #000 100%);
+          mask: radial-gradient(circle 7px at var(--sx) var(--sy), transparent 98%, #000 100%);
+}
+.pory { display: flex; gap: var(--gap); padding-top: 10px; }
+.pora { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
+.pora__head { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; max-width: 440px; }
+.pora__title { padding-bottom: 8px; border-bottom: 1px solid var(--rule); font-weight: 400; font-size: 32px; line-height: 0.9; text-transform: uppercase; }
+.pora__desc { font-size: 16px; line-height: 1.45; letter-spacing: -0.006em; }
+.pora__foto { height: 560px; }
+
+/* ── Lokale (2082:2759) ── */
+.lokal { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.lokal__foto { height: 430px; }
+.lokal__foto:hover img, .produkt:hover .photo img { transform: scale(1.02); }
+.lokal__name {
+  min-height: 73px; /* jak w makiecie: blok nazwy 64 px (dwie linie) + 8 px + linia, także dla jednowierszowych */
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+.hours { padding-block: 16px; border-block: 1px solid var(--rule); font-size: 14px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.hours div { display: flex; gap: 0.3em; white-space: nowrap; }
+.lokal .body:last-of-type { padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+.lokal__links { padding-top: 24px; }
+
+/* ── Eventy i catering (2082:2822) ── */
+.eventy .display { min-height: 2.05em; } /* w makiecie pole tekstowe ma 164 px, nie 144 */
+.oferta { display: flex; flex-direction: column; min-width: 0; }
+.oferta__foto { height: 480px; margin-bottom: 8px; }
+.oferta__title { padding-block: 8px; margin-bottom: 16px; border-bottom: 1px solid var(--rule); font-weight: 400; font-size: 32px; line-height: normal; text-transform: uppercase; }
+.oferta__desc { margin-bottom: 24px; font-size: 14px; line-height: 1.5; letter-spacing: -0.003em; }
+
+/* ── Sklep (2082:2844) ── */
+.sklep__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--gap); }
+.produkt { display: flex; flex-direction: column; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); min-width: 0; }
+.produkt__foto { height: 380px; }
+.produkt__row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.produkt__name { max-width: 279px; font-weight: 400; font-size: 22px; line-height: 1; }
+.produkt__price { font-weight: 500; font-size: 14px; line-height: 1.45; letter-spacing: -0.001em; white-space: nowrap; }
+
+/* ── Newsletter (2082:2871) ── */
+.newsletter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 184px;
+  padding: var(--pad);
+  overflow: hidden;
+}
+.newsletter__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.newsletter__title { position: relative; align-self: stretch; color: var(--paper); }
+.newsletter__box { position: relative; width: 560px; max-width: 100%; display: flex; flex-direction: column; gap: 72px; padding: 16px; background: var(--paper); }
+.newsletter__lead { max-width: 414px; font-size: 22px; line-height: 1; }
+.newsletter__fields { display: flex; flex-direction: column; gap: 8px; }
+.check { position: relative; display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 1.5; letter-spacing: -0.003em; cursor: pointer; }
+.check input { position: absolute; opacity: 0; width: 10px; height: 10px; margin: 0; }
+.check__box { flex: 0 0 10px; height: 10px; border: 1px solid var(--ink); }
+.check input:checked + .check__box { background: var(--ink); }
+.check input:focus-visible + .check__box { outline: 2px solid var(--signal); outline-offset: 2px; }
+.check.is-invalid { color: var(--error); }
+.check.is-invalid .check__box { border-color: var(--error); }
+.newsletter__msg { position: absolute; top: calc(100% + 8px); left: 0; color: var(--paper); font-size: 14px; line-height: 1.5; }
+.newsletter__msg:empty { display: none; }
+.newsletter__msg.is-error { color: #ffd0d0; }
+
+/* ── Stopka (2082:2882) ── */
+/* Stopka „spod strony”: leży przyklejona do dołu okna pod treścią (main ma tło i wyższą warstwę),
+   więc przy końcu strony treść odjeżdża w górę i odsłania stopkę. */
+main { position: relative; z-index: 1; background: var(--paper); }
+.foot { position: sticky; bottom: 0; z-index: 0; display: flex; flex-direction: column; gap: 24px; padding: 40px var(--pad) 24px; background: var(--stone); }
+.foot__logo { width: 100%; height: auto; }
+.foot__row { display: flex; justify-content: space-between; gap: 20px; font-size: 13px; line-height: 1.45; letter-spacing: -0.001em; }
+.foot__links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.foot__row a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Makieta okna zapytania / rezerwacji ── */
+.modal { width: min(480px, calc(100% - 40px)); padding: 16px; border: 0; border-radius: 0; color: var(--ink); }
+.modal::backdrop { background: rgba(0, 0, 0, .45); }
+.modal__form { display: flex; flex-direction: column; gap: 0; }
+.modal__head { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 48px; }
+.modal__form .fields { margin-bottom: 32px; }
+.modal__head h2 { font-weight: 400; font-size: 32px; line-height: 0.9; text-transform: uppercase; }
+.modal__close { border: 0; background: none; font-size: 28px; line-height: 0.8; cursor: pointer; padding: 0; }
+
+/* ── Popup rezerwacji (wzór układu: lupopasta.com, „Rezerwacje”) ──
+   Okno na środku ekranu, nie na całą stronę. Krok 1: wybór rodzaju rezerwacji; krok 2: stolik do 7 osób
+   (lokal, data, godzina, liczba osób) jako makieta widgetu Mój Stolik. Treść buduje strona-glowna.js. */
+html:has(.rez[open]) { overflow: hidden; }
+.rez {
+  width: min(600px, calc(100% - 32px));
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+}
+.rez::backdrop { background: rgba(0, 0, 0, .5); }
+.rez[open] { animation: rez-in .5s cubic-bezier(.16, 1, .3, 1); }
+.rez[open]::backdrop { animation: rez-fade .3s ease; }
+@keyframes rez-in { from { opacity: 0; transform: translateY(24px); } }
+@keyframes rez-fade { from { opacity: 0; } }
+.rez__inner { display: flex; flex-direction: column; max-height: calc(100dvh - 48px); overflow-y: auto; }
+.rez__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 12px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.rez__back, .rez__close { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-transform: uppercase; cursor: pointer; }
+.rez__back[hidden] { display: none; }
+.rez__back:hover, .rez__close:hover { text-decoration: underline; text-underline-offset: 3px; }
+.rez__close { margin-left: auto; font-size: 24px; line-height: .8; text-decoration: none !important; }
+.rez__step { display: flex; flex-direction: column; gap: 32px; padding: 32px 24px 24px; }
+.rez__step[hidden] { display: none; }
+.rez__step.is-entering { animation: rez-step .45s cubic-bezier(.16, 1, .3, 1); }
+@keyframes rez-step { from { opacity: 0; transform: translateX(16px); } }
+.rez__title { font-weight: 400; font-size: 56px; line-height: .92; letter-spacing: -0.02em; text-transform: uppercase; }
+.rez__lead { font-size: 14px; line-height: 1.45; max-width: 420px; }
+
+/* Krok 1: lista opcji ze strzałką; pozostałe przygasają przy najechaniu */
+.rez__opts { border-top: 1px solid var(--rule); }
+.rez__opt {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity .3s ease;
+}
+.rez__opt-name { font-size: 28px; line-height: 1.1; text-transform: uppercase; }
+.rez__opt-arrow { font-size: 22px; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.rez__opts:hover .rez__opt:not(:hover) { opacity: .35; }
+.rez__opt:hover .rez__opt-arrow, .rez__opt:focus-visible .rez__opt-arrow { transform: translateX(6px); }
+.rez__info { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; font-size: 14px; line-height: 1.45; }
+.rez__info p:last-child { text-align: right; }
+.rez__info a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Krok 2: wybór lokalu i pola */
+.rez__form { display: flex; flex-direction: column; gap: 24px; }
+.rez__form > .fields { margin-bottom: 8px; }
+.rez__lokale { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; border: 0; padding: 0; margin: 0; }
+.rez__lokal input { position: absolute; opacity: 0; pointer-events: none; }
+.rez__lokal span {
+  display: block;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  font-size: 14px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+.rez__lokal small { display: block; margin-top: 2px; font-size: 11px; text-transform: none; opacity: .6; }
+.rez__lokal span:hover { background: var(--stone-soft); }
+.rez__lokal input:checked + span { background: var(--stone); border-color: var(--stone); }
+.rez__lokal input:focus-visible + span { outline: 2px solid var(--signal); outline-offset: 2px; }
+.rez__fields { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; }
+.rez__note { font-size: 14px; line-height: 1.45; opacity: .7; }
+@media (max-width: 640px) {
+  .rez__title { font-size: 40px; }
+  .rez__opt-name { font-size: 24px; }
+  .rez__fields { grid-template-columns: 1fr 1fr; }
+  .rez__fields .field:first-child { grid-column: 1 / -1; }
+  .rez__info { grid-template-columns: 1fr; }
+  .rez__info p:last-child { text-align: left; }
+}
+
+/* ── Formularze: jeden wzór na całej stronie (newsletter, zapytanie, brief eventu, popup rezerwacji, widget lokalu).
+   Etykieta leży na linii; po kliknięciu albo gdy pole ma wartość unosi się i maleje do 12 px (.is-filled ustawia
+   strona-glowna.js). Linia pod polem w kolorze --rule, pod aktywnym polem zapełnia się od lewej na niebiesko,
+   pod błędnym jest czerwona. ── */
+.fields { display: flex; flex-direction: column; gap: 24px; }
+.field-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.field { position: relative; display: block; min-width: 0; padding: 26px 0 10px; border-bottom: 1px solid var(--rule); }
+.field::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .45s cubic-bezier(.65, 0, .35, 1);
+}
+.field:focus-within::before { transform: scaleX(1); }
+.field.is-invalid::before { background: var(--error); transform: scaleX(1); }
+.field__label {
+  position: absolute;
+  left: 0;
+  bottom: 10px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 20px;
+  line-height: 1.45;
+  letter-spacing: -0.006em;
+  transform-origin: left bottom;
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1), opacity .35s ease;
+  pointer-events: none;
+}
+.field:focus-within .field__label,
+.field.is-filled .field__label { transform: translateY(-31px) scale(.6); opacity: .55; }
+.field.is-invalid .field__label { color: var(--error); }
+.field input, .field textarea, .field select {
+  display: block;
+  width: 100%;
+  height: 29px; /* 20 px × 1,45: data, liczba i lista mają tę samą wysokość co pole tekstowe */
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+  font: 400 20px/1.45 var(--font-sans);
+  letter-spacing: -0.006em;
+  color: var(--ink);
+  text-align: left;
+}
+.field input:focus, .field textarea:focus, .field select:focus { outline: none; }
+.field input::placeholder { color: var(--ink); opacity: 0; transition: opacity .2s ease; }
+.field input:focus::placeholder { opacity: .35; }
+.field select { cursor: pointer; }
+/* Data: pusta i nieaktywna pokazuje tylko etykietę (bez strzałki); cała systemowa ikonka (przezroczysta) zostaje klikalna */
+.field input[type="date"] { position: relative; }
+.field input[type="date"]::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: auto; height: auto; opacity: 0; cursor: pointer; }
+.field input::-webkit-date-and-time-value { text-align: left; }
+.field--date:not(.is-filled):not(:focus-within) input { color: transparent; }
+.field input[type="number"] { -moz-appearance: textfield; }
+.field input[type="number"]::-webkit-inner-spin-button, .field input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+/* Opis: etykieta zaczyna u góry pola */
+.field--area { height: 150px; padding-top: 30px; }
+.field--area .field__label { top: 26px; bottom: auto; transform-origin: left top; }
+.field--area:focus-within .field__label,
+.field--area.is-filled .field__label { transform: translateY(-26px) scale(.6); }
+.field--area textarea { height: 100%; resize: none; }
+/* Pole z przyciskiem po prawej (newsletter) */
+.field--action input { padding-right: 130px; }
+.field__action {
+  position: absolute;
+  right: 0;
+  bottom: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 400 16px/1.8 var(--font-sans);
+  color: var(--ink);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.field__action:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* Podpis grupy (np. wybór lokalu): tak jak uniesiona etykieta */
+.field-legend { margin: 0 0 10px; padding: 0; font-size: 12px; line-height: 1.45; opacity: .55; }
+/* Wysyłka: napis ze strzałką nad linią */
+.form-send {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: none;
+  font: 400 32px/1 var(--font-sans);
+  color: var(--ink);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.form-send span:last-child { transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.form-send:hover span:last-child { transform: translateX(6px); }
+.form-msg { font-size: 14px; line-height: 1.45; }
+.form-msg:empty { display: none; }
+@media (max-width: 640px) {
+  .field-pair { grid-template-columns: 1fr; }
+  .form-send { font-size: 24px; }
+}
+/* Mobile: pola jako lista z liniami (Figma 2212:2485): linia nad pierwszym polem, pola bez odstępów, 12 px nad i pod tekstem.
+   Pole ma 54 px; po wypełnieniu etykieta (12 px) idzie na górę, a wartość schodzi o 6 px, wysokość się nie zmienia.
+   Stan wypełniony jest dopowiedziany w kodzie: w makiecie są tylko puste pola. */
+@media (max-width: 999px) {
+  .fields { gap: 0; border-top: 1px solid var(--rule); }
+  .fields .field-pair { row-gap: 0; }
+  .fields .field { padding: 12px 0; transition: padding .35s cubic-bezier(.2, .7, .2, 1); }
+  .fields .field__label { bottom: 12px; }
+  .fields .field:focus-within,
+  .fields .field.is-filled { padding: 18px 0 6px; }
+  .fields .field:focus-within .field__label,
+  .fields .field.is-filled .field__label { transform: translateY(-21px) scale(.6); }
+  .fields .field--area { height: 150px; padding: 12px 0; }
+  .fields .field--area .field__label { top: 12px; bottom: auto; }
+  .fields .field--area:focus-within,
+  .fields .field--area.is-filled { padding: 22px 0 12px; }
+  .fields .field--area:focus-within .field__label,
+  .fields .field--area.is-filled .field__label { transform: translateY(-10px) scale(.6); }
+  /* zgoda: kwadrat przy pierwszej linii tekstu, nie na środku */
+  .check { align-items: flex-start; }
+  .check__box, .check input { margin-top: 5.5px; }
+}
+
+/* ── Własne pickery (lista wyboru i kalendarz), logika w strona-glowna.js ── */
+.picker__native { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.field .picker__value {
+  display: block; width: 100%; height: 29px; padding: 0; border: 0; background: none;
+  font: 400 20px/1.45 var(--font-sans); letter-spacing: -0.006em; color: var(--ink); text-align: left; cursor: pointer;
+}
+.field .picker__value:focus { outline: none; }
+.field .picker__date { cursor: pointer; caret-color: transparent; }
+.picker {
+  position: fixed;
+  z-index: 200;
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .08);
+  color: var(--ink);
+  animation: picker-in .25s cubic-bezier(.16, 1, .3, 1);
+}
+@keyframes picker-in { from { opacity: 0; transform: translateY(-6px); } }
+.picker--list { max-height: 280px; overflow-y: auto; list-style: none; }
+.picker--list li { padding: 10px 16px; font-size: 18px; line-height: 1.3; cursor: pointer; transition: background-color .15s ease; }
+.picker--list li + li { border-top: 1px solid var(--rule); }
+.picker--list li:hover, .picker--list li:focus { background: var(--stone-soft); outline: none; }
+.picker--list li[aria-selected="true"] { background: var(--stone); }
+.picker--cal { width: 308px; padding: 16px; }
+.picker__head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.picker__month { font-size: 14px; line-height: 1.2; text-transform: uppercase; }
+.picker__nav { width: 32px; height: 32px; padding: 0; border: 0; background: none; font-size: 18px; color: inherit; cursor: pointer; }
+.picker__nav:hover { background: var(--stone-soft); }
+.picker__nav:disabled { opacity: .2; cursor: default; background: none; }
+.picker__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.picker__dow { padding: 6px 0; font-size: 12px; line-height: 1.2; text-align: center; opacity: .55; }
+.picker__day {
+  height: 36px; padding: 0; border: 0; background: none;
+  font: 400 14px/1 var(--font-sans); color: inherit; cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+.picker__day:hover, .picker__day:focus-visible { background: var(--stone-soft); outline: none; }
+.picker__day.is-today { text-decoration: underline; text-underline-offset: 4px; }
+.picker__day.is-selected { background: var(--stone); }
+.picker__day:disabled { opacity: .25; cursor: default; background: none; }
+
+/* ── Responsywność (makieta jest tylko desktop 1440; poniżej rozsądne złożenie) ── */
+@media (max-width: 1200px) {
+  .hero__places { gap: 40px; }
+  .koncept__row { flex-direction: column; gap: 32px; }
+  .koncept__lead { flex: none; }
+  .koncept__body { flex: none; }
+  .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 64px; }
+}
+
+@media (max-width: 900px) {
+  :root { --section: 72px; }
+  .nav__toggle { display: block; }
+  .submenu, .dim { display: none; }
+  .nav__right {
+    position: fixed; inset: 0 0 auto; z-index: -1;
+    flex-direction: column; align-items: flex-start; gap: 32px;
+    padding: 64px var(--pad) 32px;
+    background: var(--paper); color: var(--ink);
+    border-bottom: 1px solid var(--rule);
+    transform: translateY(-100%); transition: transform .3s ease;
+  }
+  .nav--hero.is-open { color: var(--ink); }
+  .nav__end { gap: 24px; }
+  .nav.is-open .nav__right { transform: none; }
+  .nav__links { flex-direction: column; gap: 16px; font-size: 24px; text-transform: uppercase; }
+  .hero__wordmark { left: var(--pad); right: var(--pad); width: auto; bottom: 150px; }
+  .hero__places { left: var(--pad); right: var(--pad); bottom: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .hero__places a { white-space: normal; }
+  .pory { flex-direction: column; gap: 48px; }
+  .pora__foto { height: auto; aspect-ratio: 440 / 560; }
+  .grid2 { grid-template-columns: 1fr; row-gap: 48px; }
+  .oferta__foto { height: auto; aspect-ratio: 670 / 480; }
+  .newsletter { gap: 96px; }
+}
+
+@media (max-width: 640px) {
+  :root { --pad: 20px; --sky-h: 96px; }
+  .koncept__cols { flex-direction: column; }
+  .grid4 { grid-template-columns: 1fr; row-gap: 48px; }
+  .lokal__foto, .produkt__foto { height: auto; aspect-ratio: 325 / 400; }
+  .sklep__head { flex-direction: column; align-items: flex-start; gap: 32px; }
+  .newsletter__box { gap: 40px; }
+  .newsletter__lead { font-size: 20px; }
+  .foot__row { flex-direction: column; }
+}
+
+/* ── Mobile wspólny dla stron, które mają już projekt mobile (body.m-ok: O nas, Eventy) ──
+   Siatka z Figmy: 4 kolumny, margines 20 px, rynna 12 px (treść 350 px przy 390).
+   Nawigacja „Mobile / Nawigacja” (2182:2095) i stopka „Mobile / Stopka” (2182:2096). */
+.nav__btn-m { display: none; }
+@media (max-width: 999px) {
+  .m-ok {
+    --pad: 20px;
+    --gap: 12px;
+    /* 2 i 3 z 4 kolumn, liczone od szerokości treści kontenera (100 % = 350 px przy 390): 169 i 259,5 px */
+    --span2: calc((100% - 3 * var(--gap)) * 2 / 4 + var(--gap));
+    --span3: calc((100% - 3 * var(--gap)) * 3 / 4 + 2 * var(--gap));
+  }
+  /* Nawigacja: 56 px; ikona menu i Zarezerwuj po lewej, BAKEN po prawej. Ikona jest maską, więc bierze kolor
+     tekstu (biała na zdjęciu w hero, czarna na białym tle). */
+  .m-ok .nav { height: 56px; padding: 0 16px 0 var(--pad); }
+  .m-ok .nav__lang { display: none; }
+  .m-ok .nav__end { flex: 1; gap: 12px; }
+  /* Hamburger (ikona menu z Figmy: dwie kreski 18 px, y = 9 i 15, grubość 1,5) rysowany pseudoelementami,
+     żeby mógł się animować: kreski zjeżdżają do środka, potem obracają się w krzyżyk (i odwrotnie przy zamykaniu). */
+  .m-ok .nav__toggle { position: relative; width: 24px; height: 24px; flex: none; font-size: 0; color: inherit; }
+  .m-ok .nav__toggle::before, .m-ok .nav__toggle::after {
+    content: "";
+    position: absolute; left: 3px; top: 11.25px;
+    width: 18px; height: 1.5px;
+    background: currentColor;
+    transition: translate .2s cubic-bezier(.65, 0, .35, 1) .2s, rotate .2s cubic-bezier(.65, 0, .35, 1);
+  }
+  .m-ok .nav__toggle::before { translate: 0 -3px; }
+  .m-ok .nav__toggle::after { translate: 0 3px; }
+  .m-ok .nav.is-open .nav__toggle::before, .m-ok .nav.is-open .nav__toggle::after {
+    translate: 0 0;
+    transition: translate .2s cubic-bezier(.65, 0, .35, 1), rotate .25s cubic-bezier(.65, 0, .35, 1) .2s;
+  }
+  .m-ok .nav.is-open .nav__toggle::before { rotate: 45deg; }
+  .m-ok .nav.is-open .nav__toggle::after { rotate: -45deg; }
+  .m-ok .nav .nav__btn-m { display: inline-flex; font-size: 10px; letter-spacing: 0.02em; }
+  .m-ok .nav__logo { margin-left: auto; font-size: 20px; letter-spacing: 0.4px; }
+  .m-ok .nav__right { top: 0; bottom: 0; height: 100dvh; padding: 96px var(--pad) 32px; }
+  .m-ok .nav__right .btn { display: none; }
+  .m-ok .nav__links { font-size: 40px; line-height: .95; letter-spacing: -0.025em; gap: 12px; white-space: normal; }
+
+  /* Sekcje: 24 px góra/dół, 20 px boki; nagłówki sekcji 40 px */
+  .m-ok .section { padding: 24px var(--pad); }
+  .m-ok .display { font-size: 40px; line-height: .95; letter-spacing: -0.025em; }
+
+  /* Stopka (2182:2096): logo na szerokość treści, pod nim ikona Instagrama w osobnym rzędzie,
+     potem linki prawne i „made with love”; wszystko wyśrodkowane, 14 px */
+  .m-ok .foot { align-items: center; gap: 20px; padding: 24px var(--pad); }
+  .m-ok .foot__row { flex-direction: column; align-items: center; gap: 4px; font-size: 14px; letter-spacing: -0.005em; }
+  .m-ok .foot__links { justify-content: center; gap: 20px 16px; flex-wrap: wrap; }
+  .m-ok .foot__links > a:first-child { display: flex; justify-content: center; flex: 0 0 100%; }
+
+  /* Menu otwarte (2202:2366): biały ekran pod belką nawigacji (belka zostaje na wierzchu, z-index 20);
+     góra: lokale, linki; dół: Zarezerwuj, EN, Instagram */
+  .m-ok .nav__right { display: none; }
+  html.is-m-menu { overflow: hidden; }
+  .m-menu {
+    position: fixed; inset: 0; z-index: 19;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 40px;
+    height: 100dvh; padding-top: 56px; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--paper); color: var(--ink);
+  }
+  .m-menu[hidden] { display: none; }
+  .m-menu__lokale { display: flex; flex-direction: column; gap: 12px; padding: 28px var(--pad) 0; }
+  .m-menu__label { font-size: 10px; line-height: 1.3; letter-spacing: 0.04em; text-transform: uppercase; }
+  .m-menu__list { border-bottom: 1px solid var(--rule); }
+  .m-menu__list li { border-top: 1px solid var(--rule); }
+  .m-lokal { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+  /* miniatura na 1 kolumnę gridu (78,5 px przy 390) */
+  .m-lokal img { flex: none; width: calc((100% - 3 * var(--gap)) / 4); height: 52px; object-fit: cover; }
+  .m-lokal__text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+  .m-lokal__name { font-size: 18px; line-height: 1.2; letter-spacing: -0.005em; }
+  .m-lokal__area { font-size: 14px; line-height: 1.3; letter-spacing: -0.005em; }
+  .m-lokal__arrow { font-size: 16px; line-height: 1.3; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+  .m-lokal:active .m-lokal__arrow { transform: translateX(4px); }
+  .m-menu__nav ul { display: flex; flex-direction: column; gap: 2px; padding: 40px var(--pad) 0; }
+  .m-menu__nav a { display: block; padding: 4px 0; font-size: 32px; line-height: 1; letter-spacing: -0.025em; text-transform: uppercase; }
+  .m-menu__nav [aria-current="page"] { color: var(--signal); }
+  .m-menu__bottom { display: flex; flex-direction: column; gap: 20px; padding: 0 var(--pad) 28px; }
+  .m-ok .m-menu .m-menu__btn { justify-content: center; padding: 16px; font-size: 14px; letter-spacing: 0.02em; }
+  .m-menu__meta { display: flex; justify-content: space-between; font-size: 14px; line-height: 1.3; letter-spacing: 0.02em; text-transform: uppercase; }
+
+  /* Animacja: ekran wysuwa się spod belki w dół, potem elementy po kolei podjeżdżają (co 40 ms).
+     Zamykanie bez kolejki: elementy gasną, a ekran chowa się z powrotem pod belkę.
+     Przy ograniczonym ruchu animacje są wyłączone globalnie. */
+  .m-menu {
+    translate: 0 -100%;
+    transition: translate .45s cubic-bezier(.65, 0, .35, 1), visibility 0s linear .45s;
+    visibility: hidden;
+  }
+  .m-menu.is-in {
+    translate: 0 0;
+    visibility: visible;
+    transition: translate .6s cubic-bezier(.65, 0, .35, 1);
+  }
+  .m-menu [style*="--i"] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .2s ease, transform .35s ease;
+  }
+  .m-menu.is-in [style*="--i"] {
+    opacity: 1;
+    transform: none;
+    transition: opacity .5s ease, transform .7s cubic-bezier(.16, 1, .3, 1);
+    transition-delay: calc(.3s + var(--i, 0) * 40ms);
+  }
+}
+.m-menu { display: none; } /* powyżej 1000 px nie istnieje */
+@media (max-width: 999px) { .m-menu:not([hidden]) { display: flex; } }
+
+/* ── Strona główna · mobile: Figma „Home · mobile” 2184:2080 (390 px), siatka jak wyżej (.m-ok).
+   Formularz newslettera zostaje w wyglądzie z desktopu. ── */
+@media (max-width: 999px) {
+  .page-home { --sky-h: 80px; }
+  .page-home .display br, .page-home .produkt__name br { display: none; }
+
+  /* Belka w hero: Zarezerwuj i ikona menu po lewej, bez logo (logo jest dużym napisem w hero).
+     Po otwarciu menu belka przykleja się na górze i robi się biała, żeby menu wysuwało się spod niej. */
+  .m-ok .nav--hero { justify-content: flex-start; gap: 12px; }
+  .m-ok .nav--hero.is-open { position: fixed; z-index: 21; background: var(--paper); color: var(--ink); border-bottom-color: var(--rule); }
+  .page-home .nav--sticky .nav__btn-m { order: -1; }
+
+  /* Hero (2184:2081): pełna wysokość ekranu (prośba z 9.12; w Figmie 720 px), napis BAKEN na szerokość treści
+     przy dolnej krawędzi, bez adresów. svh: wysokość bez paska adresu, więc napis nie chowa się pod nim */
+  .page-home .hero { height: 100vh; height: 100svh; min-height: 0; }
+  .page-home .hero__places { display: none; }
+  .page-home .hero__wordmark { left: var(--pad); right: var(--pad); bottom: 24px; width: auto; }
+
+  /* Koncept i rytm dnia (2184:2140, 2184:2153) */
+  .page-home .koncept { gap: 20px; }
+  .koncept__tresc, .koncept__row { gap: 16px; }
+  .koncept__lead { font-size: 18px; line-height: 1.3; letter-spacing: -0.005em; }
+  .koncept__body { gap: 32px; }
+  .koncept__cols { font-size: 14px; letter-spacing: -0.005em; }
+  .koncept__cols p + p { display: none; } /* na mobile jeden akapit, jak w projekcie */
+  .koncept .linkrow { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .sun__time { font-weight: 400; font-size: 14px; letter-spacing: -0.005em; } /* wysokość linii 15 px bez zmian (sun-arc.js) */
+  .sky__horizon { display: none; } /* jedna linia: rolę horyzontu przejmuje górna krawędź kart */
+  .pory {
+    flex-direction: row; gap: var(--gap); padding-top: 0;
+    margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none;
+  }
+  .pory::-webkit-scrollbar { display: none; }
+  .pora { flex: 0 0 var(--span3); gap: 16px; scroll-snap-align: start; }
+  .pora__head { padding-top: 8px; border-top: 1px solid var(--rule); }
+  .pora__title { font-size: 24px; line-height: 1; letter-spacing: -0.02em; }
+  .pora__desc { font-size: 14px; letter-spacing: -0.005em; }
+  .pora__foto { height: auto; aspect-ratio: 259.5 / 330; }
+
+  /* Lokale (2184:2173, też „Zobacz inne nasze miejsca” na stronie lokalu): karuzela, karta lokalu 1:1 z desktopu na 3 kolumny */
+  .m-ok .lokale.section { gap: 40px; padding: 24px 0; }
+  .m-ok .lokale > .display { padding-inline: var(--pad); }
+  .m-ok .lokale .grid4 {
+    display: flex; gap: var(--gap); padding: 0 var(--pad);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none;
+  }
+  .m-ok .lokale .grid4::-webkit-scrollbar { display: none; }
+  .m-ok .lokale .lokal { flex: 0 0 var(--span3); scroll-snap-align: start; }
+  .m-ok .lokale .lokal__foto { height: auto; aspect-ratio: 259.5 / 343; }
+  .m-ok .lokale .lokal__name { min-height: 57px; font-size: 24px; line-height: 1; letter-spacing: -0.02em; } /* 2 linie + 8 px + linia */
+
+  /* Eventy i catering (2184:2224) */
+  .page-home .eventy { gap: 40px; }
+  .page-home .eventy .display { min-height: 0; }
+  .page-home .grid2 { display: flex; flex-direction: column; gap: 24px; }
+  .oferta { gap: 12px; }
+  .oferta__foto { height: 260px; aspect-ratio: auto; margin: 0; }
+  .oferta__title { padding: 0; margin: 0; border: 0; font-size: 24px; line-height: 1; letter-spacing: -0.02em; }
+  .oferta__desc { margin: 0; font-size: 14px; line-height: 1.45; letter-spacing: -0.005em; }
+  .oferta .linkrow { margin-top: 12px; gap: 20px; }
+
+  /* Na wynos (2184:2239): produkty po 2 w rzędzie (2 kolumny gridu) */
+  .page-home .sklep { gap: 40px; }
+  .page-home .sklep__head { flex-direction: column; align-items: flex-start; gap: 40px; }
+  .page-home .sklep .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px var(--gap); }
+  .produkt { gap: 10px; padding-bottom: 0; border-bottom: 0; }
+  .produkt__foto { height: auto; aspect-ratio: 169 / 198; }
+  .produkt__row { gap: 8px; }
+  .produkt__name { font-size: 14px; line-height: 1.3; letter-spacing: -0.005em; }
+
+  /* Newsletter (2184:2263): 640 px, nagłówek u góry, formularz na całą szerokość na dole */
+  .page-home .newsletter { height: 640px; justify-content: space-between; align-items: stretch; gap: 24px; padding: 24px var(--pad); }
+  .page-home .newsletter__box { width: 100%; gap: 16px; }
+  .page-home .newsletter__lead { max-width: none; font-size: 18px; line-height: 1.3; letter-spacing: -0.005em; }
+}
+
+/* ── Na razie tylko desktop: poniżej 1000 px strony bez projektu mobile są wyłączone, zostaje sam komunikat ── */
+@media (max-width: 999px) {
+  html:has(body:not(.m-ok)), body:not(.m-ok) { height: 100%; overflow: hidden; }
+  body:not(.m-ok) > * { display: none !important; }
+  body:not(.m-ok)::before {
+    content: "BAKEN\A\AStrona jest na razie dostępna na ekranach od 1000 px szerokości.\AOtwórz ją na komputerze albo poszerz okno.";
+    white-space: pre-line;
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 16px/1.45 var(--font-sans);
+    text-align: center;
+  }
+}

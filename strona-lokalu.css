@@ -1,0 +1,130 @@
+/* BAKEN — strona lokalu (Browary Warszawskie). Figma „BAKEN (Copy)”, ramka 2062:1153 (1440 px).
+   Bazuje na strona-glowna.css, eventy.css (nawigacja .nav--fix, okazje, pola formularza) i menu.css (karta). */
+
+/* ── Hero (2062:1154) ── */
+.lk-hero { min-height: 640px; }
+.lk-hero__shade { position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,0) 35%, rgba(0,0,0,.55)); }
+.lk-hero__name { position: absolute; left: var(--pad); bottom: 40px; display: flex; flex-direction: column; gap: 16px; text-transform: uppercase; }
+.lk-hero__where { font-size: 12px; line-height: 1.2; }
+.lk-hero__title { font-weight: 400; font-size: clamp(48px, 8.889vw, 128px); line-height: .92; letter-spacing: -0.025em; }
+.lk-hero__side { position: absolute; right: var(--pad); bottom: 40px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; width: 325px; }
+.lk-hero__lead { font-size: 14px; line-height: 1.45; letter-spacing: -0.007em; }
+.lk-hero__side .linkrow { gap: 24px; }
+.lk-status { display: flex; align-items: center; gap: 8px; font-size: 10px; line-height: 1.2; text-transform: uppercase; }
+.lk-status__dot { width: 8px; height: 8px; border-radius: 50%; background: #9a9a9a; }
+.lk-status.is-open .lk-status__dot { background: #3ccf6e; }
+
+/* ── Informacje praktyczne (2062:1181) ── */
+.lk-info { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); padding: var(--pad); font-size: 14px; line-height: 1.45; }
+.lk-info__col { display: flex; flex-direction: column; gap: 60px; padding-top: 12px; border-top: 1px solid var(--rule); min-width: 0; }
+.lk-info__label { font-weight: 400; font-size: 14px; line-height: 1.45; }
+.lk-info__body { display: flex; flex-direction: column; gap: 12px; }
+.lk-info__link { padding-top: 12px; }
+.lk-hours div { display: flex; gap: .6em; }
+.lk-hours dt { min-width: 4.2em; }
+.lk-hours .is-today { font-weight: 500; }
+
+/* ── Opis i galeria (2080:1709) ── */
+.lk-opis { gap: 40px; border-bottom: 1px solid var(--rule); }
+.lk-opis__title { line-height: 1.02; }
+.lk-opis__body { display: flex; flex-direction: column; gap: 64px; width: min(670px, 100%); margin: 80px 0 0 auto; }
+.lk-cechy { border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.45; }
+.lk-cechy li { padding-block: 16px; border-bottom: 1px solid var(--rule); }
+.lk-galeria { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.lk-galeria li { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.lk-galeria .photo { aspect-ratio: 300 / 400; }
+.lk-galeria p { font-size: 14px; line-height: 1.45; }
+
+/* ── Menu (2081:1850): jak na podstronie Menu, bez wyboru lokalu ── */
+.lk-menu .menu-title { margin-bottom: 0; }
+
+/* ── Rezerwacja (2081:2384) ── */
+.lk-rez__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+.lk-rez__text { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; max-width: 437px; }
+.lk-widget { display: flex; flex-direction: column; gap: 24px; flex: 0 1 670px; padding: 24px; background: var(--paper); }
+.lk-widget__fields { display: flex; flex-direction: column; gap: 24px; flex: 1; }
+
+/* ── Przestrzeń na eventy (2206:3571): tytuł, pod nim lista okazji z opisem na dole i zdjęcie
+   (układ listy, opisu i zdjęcia: reguły .ev-okazje z eventy.css, jak na stronie eventów) ── */
+.lk-eventy { border-bottom: 1px solid var(--rule); }
+
+/* ── Mniejsze ekrany ── */
+@media (max-width: 1200px) {
+  .lk-info { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .lk-galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+  .lk-rez__row { flex-direction: column; align-items: stretch; }
+  .lk-widget { flex-basis: auto; }
+}
+@media (max-width: 900px) {
+  /* na wąskim ekranie opis i linki pod nazwą, na przyciemnionym dole zdjęcia */
+  .lk-hero__side { left: var(--pad); right: var(--pad); bottom: 32px; width: auto; max-width: 420px; }
+  .lk-hero__name { bottom: 230px; }
+  .lk-info__col { gap: 24px; }
+  .lk-opis__body { margin-top: 0; }
+}
+@media (max-width: 640px) {
+  .lk-info { grid-template-columns: 1fr; }
+  .lk-galeria { gap: 12px; }
+}
+
+/* ── Mobile: Figma „Strona lokalu · Browary · mobile” 2185:2142 (390 px), siatka 4 kolumny (.m-ok
+   w strona-glowna.css). Formularz rezerwacji zostaje w wyglądzie z desktopu. ── */
+@media (max-width: 999px) {
+  .page-lokal .display br, .page-lokal .lk-hero__title br, .page-lokal .lead br, .page-lokal .lk-info br { display: none; }
+  .page-lokal .nav__btn-m { order: -1; } /* Zarezerwuj przed ikoną menu, jak na Eventach */
+
+  /* Hero (2185:2143): pełna wysokość ekranu (prośba z 9.12; w Figmie 720 px), treść przy dolnej krawędzi */
+  .lk-hero { height: 100vh; height: 100svh; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 36px; padding: 0 var(--pad) 28px; }
+  .lk-hero__shade { background: linear-gradient(rgba(0,0,0,.4) 0%, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 50%, rgba(0,0,0,.65) 100%); }
+  .lk-hero .ev-hero__shade { display: none; }
+  .lk-hero__name, .lk-hero__side { position: relative; inset: auto; width: auto; max-width: none; }
+  .lk-hero__name { gap: 8px; }
+  .lk-hero__where { font-size: 14px; line-height: 1.45; letter-spacing: .04em; }
+  .lk-hero__title { font-size: 44px; line-height: .92; letter-spacing: -0.025em; }
+  .lk-hero__side { gap: 36px; margin-top: -20px; } /* opis 16 px pod nazwą, linki 36 px pod opisem */
+  .lk-hero__side .linkrow { gap: 20px; }
+
+  /* Informacje praktyczne (2185:2160): jedna kolumna, etykieta nad treścią, linie między blokami */
+  .lk-info { display: flex; flex-direction: column; gap: 0; padding: 24px var(--pad); }
+  .lk-info__col { gap: 8px; padding: 16px 0; border-top: 0; border-bottom: 1px solid var(--rule); }
+  .lk-info__col:first-child { padding-top: 0; }
+  .lk-info__col:last-child { padding-bottom: 0; border-bottom: 0; }
+  .lk-info__body { gap: 36px; }
+  .lk-info__link { padding-top: 0; }
+
+  /* Opis i galeria (2185:2179): galeria przewijana palcem, kadry na 3 kolumny */
+  .lk-opis.section { gap: 24px; padding: 24px 0; border-bottom: 0; }
+  .lk-opis__title, .lk-opis__body { padding-inline: var(--pad); }
+  .lk-opis__title { line-height: .95; }
+  .lk-opis__body { width: auto; margin: 0; gap: 40px; }
+  .lk-opis .lead { margin-top: -8px; font-size: 18px; line-height: 1.3; letter-spacing: -0.005em; } /* 16 px pod nagłówkiem */
+  .lk-cechy li { padding-block: 12px; }
+  .lk-galeria {
+    display: flex; gap: var(--gap); padding: 0 var(--pad);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none;
+  }
+  .lk-galeria::-webkit-scrollbar { display: none; }
+  .lk-galeria li { flex: 0 0 var(--span3); gap: 10px; scroll-snap-align: start; }
+  .lk-galeria .photo { aspect-ratio: 259.5 / 346; }
+
+  /* Menu (2185:2213): tytuł z „Pobierz PDF”, pasek zakładek przyklejony pod nawigacją, pozycje w jednej kolumnie */
+  .lk-menu.section { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0; padding: 20px 0; border-top: 1px solid var(--rule); }
+  .lk-menu .menu-grid, .lk-menu .menu-side { display: contents; }
+  .lk-menu .menu-title { padding-left: var(--pad); font-size: 72px; line-height: .9; letter-spacing: -0.03em; }
+  .lk-menu .menu-side > .link { grid-row: 1; grid-column: 2; margin-right: var(--pad); }
+  .lk-menu .mtabs { grid-column: 1 / -1; margin-top: 40px; } /* pasek i pozycje: menu.css (.m-ok) */
+  .lk-menu .menu-items { grid-column: 1 / -1; }
+
+  /* Rezerwacja (2185:2322): formularz (wygląd z desktopu) nad opisem i linkiem */
+  .lk-rez.section { gap: 40px; padding: 20px var(--pad); }
+  .lk-rez__row { gap: 24px; }
+  .lk-widget { order: -1; padding: 16px; }
+  .lk-widget__fields { gap: 0; } /* lista z liniami jak w pozostałych formularzach (strona-glowna.css, .fields) */
+  .lk-rez__text { gap: 36px; max-width: none; }
+
+  /* Przestrzeń na eventy (2193:3200): nagłówek, lista okazji, zdjęcie, opis i link
+     (lista i zdjęcie: reguły .ev-okazje z eventy.css) */
+  .lk-eventy.section { gap: 24px; padding: 24px var(--pad); }
+  .lk-eventy .ev-okazje__row { display: contents; }
+  .lk-eventy .display { margin-bottom: 16px; } /* 40 px do listy */
+}

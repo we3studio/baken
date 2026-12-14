@@ -1,0 +1,6 @@
+<!-- @dsCard group="Akcje" height=150 -->
+<div id="root" style="padding:24px;display:flex;flex-direction:column;gap:24px;align-items:flex-start;background:var(--paper)"></div>
+<script>
+const h = React.createElement; const B = window.BAKEN;
+ReactDOM.createRoot(document.getElementById("root")).render(h(React.Fragment,null, h("div",{className:"bk-linkrow"}, h(B.TextLink,null,"Zobacz lokal"), h(B.TextLink,null,"Rezerwacja"), h(B.TextLink,null,"Wyznacz trasę")), h("div",{style:{display:"flex",gap:"24px",padding:"16px",background:"var(--ink)"}}, h(B.TextLink,{tone:"inverse"},"Zobacz menu"), h(B.TextLink,{tone:"inverse"},"Zarezerwuj"))));
+</script>

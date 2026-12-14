@@ -1,0 +1,157 @@
+/* BAKEN — podstrona „Menu”. Figma „BAKEN (Copy)”, ramka 2150:6373 (1440 px).
+   Bazuje na strona-glowna.css (tokeny, nawigacja, stopka, .section, .link). */
+
+/* Nawigacja jest przyklejona od początku, więc treść zaczyna się pod nią */
+.page-menu main { padding-top: 61px; } /* wysokość białej nawigacji */
+.page-menu .nav__links [aria-current="page"] { text-decoration: underline; text-underline-offset: 3px; }
+
+.menu-title {
+  font-weight: 400;
+  font-size: clamp(64px, 11.111vw, 160px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* ── Wybór lokalu (2150:6599) ── */
+.lokpick { display: flex; flex-direction: column; gap: 8px; }
+.lokpick__label { font-weight: 500; font-size: 10px; line-height: 1.2; text-transform: uppercase; }
+.lokpick__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding-block: 24px;
+  border-block: 1px solid var(--rule);
+}
+.lokpick__btn {
+  justify-self: start;
+  align-self: start; /* nazwy wyrównane do górnej krawędzi, także obok dwuwierszowych Browarów */
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 32px;
+  line-height: 1.2;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: .2;
+  transition: opacity .2s ease;
+}
+.lokpick__btn[aria-pressed="true"] { opacity: 1; }
+.lokpick__btn:hover { opacity: .6; }
+.lokpick__btn[aria-pressed="true"]:hover { opacity: 1; }
+
+/* ── Siatka: zakładki 440 px + pozycje (2150:6397) ── */
+.menu-grid { display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: var(--gap); align-items: start; }
+.menu-side { position: sticky; top: 101px; display: flex; flex-direction: column; align-items: flex-start; gap: 64px; }
+
+.mtabs { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.mtab {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0 0 4px;
+  border: 0;
+  background: none;
+  line-height: 1.2;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.mtab__name { font-size: 32px; opacity: .2; transition: opacity .2s ease; }
+.mtab__time { font-weight: 500; font-size: 10px; white-space: nowrap; }
+.mtab[aria-selected="true"] .mtab__name { opacity: 1; }
+.mtab:hover .mtab__name { opacity: .6; }
+.mtab[aria-selected="true"]:hover .mtab__name { opacity: 1; }
+
+.menu-items { transition: opacity .2s ease; }
+.menu-items.is-switching { opacity: 0; }
+.mpanel { display: flex; flex-direction: column; gap: 24px; }
+.mpanel[hidden] { display: none; }
+.mpanel__empty { padding-top: 16px; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.45; }
+
+/* Pozycje dań: dwie kolumny, linia nad każdą pozycją */
+.dishes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; line-height: 1.45; }
+.dish { display: flex; flex-direction: column; gap: 6px; padding: 16px 0 20px; border-top: 1px solid var(--rule); }
+.dish__row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.dish__name { font-weight: 400; font-size: 24px; line-height: 1.45; letter-spacing: -0.004em; }
+.dish__price { flex: none; font-size: 14px; }
+.dish__desc { font-size: 14px; }
+
+/* Dodatki i słodkie */
+.mgroup { display: flex; flex-direction: column; gap: 16px; font-size: 14px; }
+.mgroup__title { font-weight: 400; font-size: 14px; line-height: 1.2; text-transform: uppercase; }
+.mgroup__text { max-width: 437px; line-height: 1.45; }
+.extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; line-height: 1.45; }
+.extras ul { border-top: 1px solid var(--rule); }
+.extra { display: flex; justify-content: space-between; gap: 16px; padding-block: 12px; border-bottom: 1px solid var(--rule); }
+.extra__price { flex: none; }
+.extra__name { font-weight: 500; }
+.extras--one { grid-template-columns: minmax(0, 1fr); }
+.mpanel__note { font-size: 12px; line-height: 1.45; opacity: .6; }
+
+/* ── Mniejsze ekrany ── */
+@media (max-width: 1200px) {
+  .menu-grid { grid-template-columns: 280px minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .menu-grid { grid-template-columns: 1fr; gap: 48px; }
+  .menu-side { position: static; gap: 32px; }
+  .mtabs { flex-direction: row; flex-wrap: wrap; column-gap: 20px; }
+  .mtab__name { font-size: 24px; }
+  .lokpick__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lokpick__btn { font-size: 24px; }
+}
+@media (max-width: 640px) {
+  .dishes, .extras { grid-template-columns: 1fr; }
+  .dish__name { font-size: 20px; }
+}
+
+/* ── Mobile: Figma „Menu · mobile” 2186:2234 (390 px), siatka 4 kolumny (.m-ok w strona-glowna.css).
+   Wspólne z kartą na stronie lokalu (2185:2213): pasek zakładek i pozycje w jednej kolumnie. ── */
+@media (max-width: 999px) {
+  /* Pasek zakładek: przewijany w poziomie, przyklejony pod nawigacją (górna linia chowa się pod linią nawigacji) */
+  .m-ok .mtabs {
+    position: sticky; top: var(--tabs-top, 55px); z-index: 2;
+    flex-direction: row; flex-wrap: nowrap; align-items: flex-end; gap: 20px; padding: 14px var(--pad);
+    border-block: 1px solid var(--rule); background: var(--paper);
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .m-ok .mtabs::-webkit-scrollbar { display: none; }
+  .m-ok .mtab { flex: none; gap: 4px; padding: 0; line-height: 1; }
+  .m-ok .mtab__name { font-size: 22px; letter-spacing: -0.02em; }
+  .m-ok .mtab__time { font-weight: 400; }
+
+  /* Pozycje (Mobile / Pozycja menu 2182:2123) */
+  .m-ok .menu-items { padding: 8px var(--pad) 0; }
+  .m-ok .mpanel { gap: 0; }
+  .m-ok .dishes { grid-template-columns: 1fr; }
+  .m-ok .dish { gap: 8px; padding: 12px 0 20px; }
+  .m-ok .dish__row { gap: 12px; }
+  .m-ok .dish__name { font-size: 18px; line-height: 1.25; letter-spacing: -0.005em; }
+  .m-ok .dish__price { padding-top: 2px; line-height: 1.45; }
+  .m-ok .mgroup { gap: 12px; padding-top: 24px; }
+  .m-ok .mgroup + .mgroup { gap: 10px; padding-top: 32px; }
+  .m-ok .extras { grid-template-columns: 1fr; gap: 0; }
+  .m-ok .extras ul + ul { border-top: 0; }
+  .m-ok .extra { padding-block: 10px; }
+  .m-ok .extra__name { font-weight: 400; }
+  .m-ok .mpanel__note { padding-top: 24px; font-size: 14px; }
+
+  /* Podstrona Menu: tytuł, pasek lokali i pasek części karty (oba przyklejone), PDF, pozycje */
+  .page-menu main { padding-top: 56px; }
+  .menu-page.section { gap: 0; padding: 32px 0 56px; }
+  .menu-page .menu-title { padding: 0 var(--pad) 80px; font-size: 96px; line-height: .88; letter-spacing: -0.03em; }
+  .menu-page .lokpick, .menu-page .menu-grid, .menu-page .menu-side { display: contents; }
+  .lokpick__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .lokpick__list {
+    position: sticky; top: 55px; z-index: 3;
+    display: flex; gap: 20px; padding: 14px var(--pad);
+    border-top: 1px solid var(--rule); border-bottom: 0; background: var(--paper);
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .lokpick__list::-webkit-scrollbar { display: none; }
+  .lokpick__btn { flex: none; font-size: 22px; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+  .lokpick__btn br { display: none; }
+  .menu-page { --tabs-top: 106px; } /* 55 + wysokość paska lokali (51 px); górna linia zakładek oddziela oba paski */
+  .menu-page .menu-side > .link { align-self: flex-end; margin: 8px var(--pad) 0; }
+}

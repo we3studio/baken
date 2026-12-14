@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Baken — jeden rytm dnia</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <section class="koncept" data-node-id="2014:2320">
+      <div class="tresc">
+        <h1 class="tresc__title">Piekarnia, bistro<br />i bar z winem.</h1>
+
+        <div class="tresc__row">
+          <h2 class="tresc__lead">jeden rytm<br />dnia.</h2>
+          <div class="tresc__body">
+            <div class="tresc__cols">
+              <p>Rano pachnie chlebem prosto z pieca i pierwszą kawą. W ciągu dnia stoły wypełniają się lunchem, a wypieki znikają na wynos. Wieczorem przygaszamy światło, otwieramy naturalne wino i dzielimy talerze. Ten sam zakwas, te same ręce, tylko nastrój inny.</p>
+              <p>Rano pachnie chlebem prosto z pieca i pierwszą kawą. W ciągu dnia stoły wypełniają się lunchem, a wypieki znikają na wynos. Wieczorem przygaszamy światło, otwieramy naturalne wino i dzielimy talerze. Ten sam zakwas, te same ręce, tylko nastrój inny.</p>
+            </div>
+            <div class="tresc__links">
+              <a class="link" href="#">Poznaj naszą historię</a>
+              <a class="link" href="#">Poznaj nasze kartę</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rytm">
+        <!-- Nieboskłon: kropka-słońce wschodzi spod linii horyzontu i zachodzi z powrotem -->
+        <div class="sky" aria-hidden="true">
+          <div class="sky__clip">
+            <div class="sun">
+              <span class="sun__time">09:00</span>
+              <img class="sun__dot" src="assets/dot.svg" width="16" height="16" alt="" />
+            </div>
+          </div>
+          <img class="sky__horizon" src="assets/line.svg" width="1358.5" height="1" alt="" />
+        </div>
+
+        <div class="pory">
+          <article class="pora">
+            <header class="pora__head">
+              <h3 class="pora__title">Rano <span class="pora__hours">09-12</span></h3>
+              <p class="pora__desc">Chleb prosto z pieca, śniadania i kawa.</p>
+            </header>
+            <div class="pora__foto"><img src="assets/rano.jpg" alt="Chleb na zakwasie, jajko i ser na marmurowym stoliku" loading="lazy" /></div>
+          </article>
+          <article class="pora">
+            <header class="pora__head">
+              <h3 class="pora__title">W ciągu dnia <span class="pora__hours">12-17</span></h3>
+              <p class="pora__desc">Lunch, wypieki i coś na wynos.</p>
+            </header>
+            <div class="pora__foto"><img src="assets/dzien.jpg" alt="Lunchowe talerze na metalowym stoliku" loading="lazy" /></div>
+          </article>
+          <article class="pora">
+            <header class="pora__head">
+              <h3 class="pora__title">Wieczorem <span class="pora__hours">17-22</span></h3>
+              <p class="pora__desc">Kolacje do dzielenia i naturalne wino.</p>
+            </header>
+            <div class="pora__foto"><img src="assets/wieczor.jpg" alt="Kieliszki z naturalnym winem na tacy" loading="lazy" /></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="sun-arc.js"></script>
+</body>
+</html>

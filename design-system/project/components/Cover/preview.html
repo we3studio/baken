@@ -1,0 +1,37 @@
+<!-- @dsCard height=288 -->
+<style>
+  .cv { position: relative; width: 960px; height: 288px; background: var(--paper); overflow: hidden; font-family: var(--font-sans); }
+  .cv svg { position: absolute; inset: 0; }
+  .ink { fill: var(--ink); }
+  .stone { fill: var(--stone); }
+  .rule { fill: var(--rule); }
+  .signal { fill: var(--signal); }
+  .pill { rx: 12px; }
+  .hair { stroke: var(--ink); stroke-width: 1; }
+  .hair-inv { stroke: var(--paper); stroke-width: 1; }
+  .cv-text { position: absolute; left: 40px; bottom: 40px; max-width: 440px; display: flex; flex-direction: column; gap: 8px; color: var(--ink); }
+  .cv-name { margin: 0; font: 400 120px/0.92 var(--font-sans); letter-spacing: -1.2px; text-transform: uppercase; }
+  .cv-tag { margin: 0; font: 400 14px/1.45 var(--font-sans); }
+</style>
+<div class="cv">
+  <!--
+    blocks: ink slab 200×288 (bleeds top+bottom), stone 160×208, rule 120×120 flush to stone, signal pill 120×24 (radius-pill = half of 24)
+    arrangement: one tall slab with satellites, staggered to the right of x=480, slab bleeding off the right edge like the full-bleed photos
+    pattern: editorial → three hairlines (the 1px TextLink underline) crossing stone and slab; chosen because the underline is the brand's only ornament
+    scales: space-10 40, space-8 32, space-5 20, space-30 120 widths; radius-0 everywhere, radius-pill on the one signal shape
+  -->
+  <svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+    <rect class="stone" x="560" y="40" width="160" height="208" />
+    <rect class="rule" x="600" y="128" width="120" height="120" />
+    <rect class="ink" x="760" y="0" width="200" height="288" />
+    <rect class="signal pill" x="520" y="200" width="120" height="24" />
+    <line class="hair" x1="520" y1="96" x2="760" y2="96" />
+    <line class="hair-inv" x1="760" y1="96" x2="960" y2="96" />
+    <line class="hair" x1="560" y1="120" x2="760" y2="120" />
+    <line class="hair-inv" x1="760" y1="160" x2="920" y2="160" />
+  </svg>
+  <div class="cv-text">
+    <h1 class="cv-name">BAKEN</h1>
+    <p class="cv-tag">Piekarnia, bistro i bar z winem.</p>
+  </div>
+</div>

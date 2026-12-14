@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eventy &amp; Catering — BAKEN</title>
+  <link rel="stylesheet" href="strona-glowna.css?v=34" />
+  <link rel="stylesheet" href="eventy.css?v=15" />
+</head>
+<body class="page-eventy m-ok">
+  <!-- Figma: BAKEN (Copy) › Eventy & Catering 2099:1604 (1440 px) -->
+
+  <!-- Nawigacja przyklejona od początku: na zdjęciu przezroczysta z białym tekstem,
+       po przewinięciu białe tło i czarny tekst (eventy.js dodaje .is-solid) -->
+  <header class="nav nav--sticky nav--fix is-visible" id="nav-sticky">
+    <a class="nav__lang" href="#" lang="en">EN</a>
+    <div class="nav__end">
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu-sticky">Menu</button>
+      <div class="nav__right" id="nav-menu-sticky">
+        <nav aria-label="Główna">
+          <ul class="nav__links">
+            <li class="has-sub"><a href="index.html#lokale" class="nav__sub-trigger" aria-haspopup="true" aria-expanded="false">Lokale</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="eventy.html" aria-current="page">Eventy &amp; Catering</a></li>
+            <li><a href="o-nas.html">O nas</a></li>
+            <li><a href="index.html#sklep">Sklep</a></li>
+          </ul>
+        </nav>
+        <a class="btn" href="index.html#lokale" data-rezerwuj>Zarezerwuj</a>
+      </div>
+      <!-- Mobile (2186:2388): Zarezerwuj obok ikony menu; na desktopie ukryty -->
+      <a class="btn nav__btn-m" href="index.html#lokale" data-rezerwuj>Zarezerwuj</a>
+      <a class="nav__logo" href="index.html" aria-label="BAKEN, strona główna">BAKEN</a>
+    </div>
+  </header>
+
+
+  <main>
+    <!-- Hero 2099:1605 -->
+    <section class="hero ev-hero" aria-labelledby="ev-title">
+      <img class="hero__bg" src="assets/eventy/hero.jpg" alt="Chleb BAKEN na paterze przed niebieską kurtyną" />
+      <div class="ev-hero__shade" aria-hidden="true"></div>
+      <h1 class="ev-hero__title" id="ev-title">Eventy i spotkania specjalne</h1>
+      <div class="ev-hero__foot">
+        <p>Tworzymy wyjątkowe wydarzenia – elastycznie i bez schematów: ugościmy Was w naszych wnętrzach BAKEN lub przeniesiemy nasze doświadczenie w wybrane przez Ciebie miejsce.</p>
+        <div class="linkrow">
+          <a class="link link--light" href="#catering">Catering</a>
+          <a class="link link--light" href="#eventy">Eventy</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catering 2150:5922 -->
+    <section class="section section--stone section--rule ev-catering" id="catering" aria-labelledby="catering-title">
+      <h2 class="display" id="catering-title">Catering</h2>
+      <div class="ev-catering__row">
+        <div class="ev-catering__text">
+          <p class="lead">Śniadania i przekąski z ceną, wyborem daty i dostawą. Zamówisz od ręki w sklepie.</p>
+          <div class="linkrow"><a class="link" href="index.html#sklep">Zamów w sklepie</a></div>
+        </div>
+        <div class="ev-catering__photos">
+          <div class="photo ev-catering__a"><img src="assets/eventy/catering-1.jpg" alt="Bochenek chleba BAKEN z bliska" loading="lazy" /></div>
+          <div class="photo ev-catering__b"><img src="assets/eventy/catering-2.jpg" alt="Chleb na paterze przed niebieską kurtyną" loading="lazy" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Eventy i spotkania 2150:6198: najechanie na okazję podmienia zdjęcie -->
+    <section class="section section--rule ev-okazje" id="eventy" aria-labelledby="okazje-title">
+      <h2 class="display" id="okazje-title">Eventy i spotkania</h2>
+      <div class="ev-okazje__row">
+        <div class="ev-okazje__side">
+          <ul class="ev-okazje__list">
+            <li><button class="okazja" type="button" aria-pressed="true">Kolacje firmowe</button></li>
+            <li><button class="okazja" type="button" aria-pressed="false">Urodziny</button></li>
+            <li><button class="okazja" type="button" aria-pressed="false">Śniadania prasowe</button></li>
+            <li><button class="okazja" type="button" aria-pressed="false">Wynajem lokalu</button></li>
+          </ul>
+          <div class="ev-okazje__info">
+            <p class="ev-okazje__text">Menu do dzielenia, wino,<br />cała sala lub jej część.</p>
+            <div class="linkrow"><a class="link" href="#brief">Wyślij zapytanie</a></div>
+          </div>
+        </div>
+        <!-- Zdjęcia okazji ułożone w kolumnie; najechanie przesuwa kolumnę do wybranego zdjęcia -->
+        <div class="photo ev-okazje__foto">
+          <div class="ev-okazje__stack">
+            <img src="assets/home-v1/dzien.jpg" alt="Talerze do dzielenia na stole" />
+            <img src="assets/home-v1/lokal-zoliborz.jpg" alt="Ogródek BAKEN na Żoliborzu" />
+            <img src="assets/home-v1/rano.jpg" alt="Śniadanie w BAKEN" />
+            <img src="assets/home-v1/lokal-browary.jpg" alt="Lokal BAKEN w Browarach Warszawskich" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gdzie zorganizujesz event 2150:5967 -->
+    <section class="section section--rule ev-lokale" aria-labelledby="gdzie-title">
+      <h2 class="display" id="gdzie-title">Gdzie zorganizujesz event</h2>
+      <div class="ev-lokale__body">
+        <div class="grid4">
+        <article class="lokal">
+          <a class="photo lokal__foto" href="index.html#lokal-zurawia"><img src="assets/home-v1/lokal-zurawia.jpg" alt="" loading="lazy" /></a>
+          <h3 class="lokal__name">Żurawia</h3>
+          <!-- Pojemność jak w makiecie: liczba osób do uzupełnienia -->
+          <p class="body">do [X] osób · cała sala lub część</p>
+          <div class="linkrow lokal__links"><a class="link" href="index.html#lokal-zurawia">Zobacz lokal</a></div>
+        </article>
+        <article class="lokal">
+          <a class="photo lokal__foto" href="lokal-browary.html"><img src="assets/home-v1/lokal-browary.jpg" alt="" loading="lazy" /></a>
+          <h3 class="lokal__name">Browary<br />Warszawskie</h3>
+          <!-- Pojemność jak w makiecie: liczba osób do uzupełnienia -->
+          <p class="body">do [X] osób · cała sala lub część</p>
+          <div class="linkrow lokal__links"><a class="link" href="lokal-browary.html">Zobacz lokal</a></div>
+        </article>
+        <article class="lokal">
+          <a class="photo lokal__foto" href="index.html#lokal-ochota"><img src="assets/home-v1/lokal-ochota.jpg" alt="" loading="lazy" style="object-position: 90% 50%" /></a>
+          <h3 class="lokal__name">Ochota</h3>
+          <!-- Pojemność jak w makiecie: liczba osób do uzupełnienia -->
+          <p class="body">do [X] osób · cała sala lub część</p>
+          <div class="linkrow lokal__links"><a class="link" href="index.html#lokal-ochota">Zobacz lokal</a></div>
+        </article>
+        <article class="lokal">
+          <a class="photo lokal__foto" href="index.html#lokal-zoliborz"><img src="assets/home-v1/lokal-zoliborz.jpg" alt="" loading="lazy" /></a>
+          <h3 class="lokal__name">Żoliborz</h3>
+          <!-- Pojemność jak w makiecie: liczba osób do uzupełnienia -->
+          <p class="body">do [X] osób · cała sala lub część</p>
+          <div class="linkrow lokal__links"><a class="link" href="index.html#lokal-zoliborz">Zobacz lokal</a></div>
+        </article>
+        </div>
+        <!-- U ciebie 2163:1977 -->
+        <article class="ev-u-ciebie">
+          <div class="photo ev-u-ciebie__foto"><img src="assets/eventy/u-ciebie.jpg" alt="Pudełka z wypiekami BAKEN" loading="lazy" /></div>
+          <div class="ev-u-ciebie__body">
+            <div class="ev-u-ciebie__top">
+              <h3 class="ev-u-ciebie__title">U ciebie</h3>
+              <p class="ev-u-ciebie__text">Przeniesiemy nasze doświadczenie w wybrane przez Ciebie miejsce. Gotowe zestawy śniadań i przekąsek zamówisz od ręki w sklepie, z wyborem daty i dostawą.</p>
+            </div>
+            <div class="linkrow ev-u-ciebie__links">
+              <a class="link" href="#brief">Zapytaj o wycenę</a>
+              <a class="link" href="index.html#sklep">Zamów w sklepie</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Galeria 2150:6137: pas zdjęć przewijany strzałkami albo przeciąganiem -->
+    <section class="section--stone section--rule ev-galeria" aria-labelledby="galeria-title">
+      <div class="ev-galeria__head">
+        <h2 class="display" id="galeria-title">Z ostatnich <br />eventów</h2>
+        <div class="ev-galeria__arrows">
+          <!-- Strzałki ze strzalki.svg (makieta) rozdzielone na dwa przyciski: nieaktywna strzałka gaśnie do 20% -->
+          <button class="ev-galeria__btn ev-galeria__btn--prev" type="button" aria-label="Poprzednie zdjęcia" aria-controls="galeria">
+            <svg width="22" height="20" viewBox="0 0 22 20" fill="none" aria-hidden="true"><path d="M22 10H0M10 0L0 10L10 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" /></svg>
+          </button>
+          <button class="ev-galeria__btn ev-galeria__btn--next" type="button" aria-label="Następne zdjęcia" aria-controls="galeria">
+            <svg width="22" height="20" viewBox="0 0 22 20" fill="none" aria-hidden="true"><path d="M0 10H22M12 20L22 10L12 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" /></svg>
+          </button>
+        </div>
+      </div>
+      <ul class="ev-galeria__track" id="galeria" tabindex="0" aria-label="Zdjęcia z eventów">
+          <li class="kafel kafel--h"><img src="assets/home-v1/lokal-zurawia.jpg" alt="" loading="lazy" draggable="false" /></li>
+          <li class="kafel kafel--v"><img src="assets/home-v1/lokal-browary.jpg" alt="" loading="lazy" draggable="false" /></li>
+          <li class="kafel kafel--h"><img src="assets/home-v1/lokal-ochota.jpg" alt="" loading="lazy" draggable="false" /></li>
+          <li class="kafel kafel--v"><img src="assets/eventy/galeria-52d70.jpg" alt="" loading="lazy" draggable="false" /></li>
+          <li class="kafel kafel--v kafel--cell kafel--row"><img src="assets/eventy/galeria-chleb.jpg" alt="" loading="lazy" draggable="false" /></li>
+          <li class="kafel kafel--h kafel--cell"><img src="assets/home-v1/dzien.jpg" alt="" loading="lazy" draggable="false" /></li>
+          <li class="kafel kafel--v kafel--cell"><img src="assets/home-v1/wieczor.jpg" alt="" loading="lazy" draggable="false" /></li>
+          <li class="kafel kafel--h kafel--cell"><img src="assets/eventy/u-ciebie.jpg" alt="" loading="lazy" draggable="false" /></li>
+          <li class="kafel kafel--v kafel--cell kafel--row"><img src="assets/home-v1/lokal-zoliborz.jpg" alt="" loading="lazy" draggable="false" /></li>
+          <li class="kafel kafel--v kafel--cell"><img src="assets/home-v1/rano.jpg" alt="" loading="lazy" draggable="false" /></li>
+          <li class="kafel kafel--h kafel--cell"><img src="assets/home-v1/newsletter.jpg" alt="" loading="lazy" draggable="false" /></li>
+          <li class="kafel kafel--v kafel--cell"><img src="assets/eventy/galeria-torba.jpg" alt="" loading="lazy" draggable="false" /></li>
+      </ul>
+    </section>
+
+    <!-- Brief 2101:1796 -->
+    <section class="section ev-brief" id="brief" aria-labelledby="brief-title">
+      <h2 class="display" id="brief-title">Opowiedz nam <br />o swoim evencie</h2>
+      <div class="ev-brief__row">
+        <div class="ev-brief__contact">
+          <p class="body">Odpowiemy z propozycją miejsca, menu i wyceną.</p>
+          <div class="ev-osoba">
+            <!-- W makiecie zdjęcie zastępcze (chleb) zamiast portretu -->
+            <img src="assets/eventy/galeria-chleb.jpg" width="64" height="64" alt="" loading="lazy" />
+            <p>Paulina Kociołek, eventy<br /><a class="plain" href="mailto:eventy@baken.pl">eventy@baken.pl</a>&nbsp;&nbsp;<a class="plain" href="tel:+48000000000">+ 48 000 000 000</a></p>
+          </div>
+        </div>
+        <form class="ev-form" id="brief-form" novalidate>
+          <div class="fields">
+            <div class="field-pair">
+              <label class="field"><span class="field__label">Imię i nazwisko</span><input name="imie" autocomplete="name" required /></label>
+              <label class="field"><span class="field__label">Telefon</span><input name="tel" type="tel" autocomplete="tel" /></label>
+            </div>
+            <label class="field"><span class="field__label">E-mail</span><input name="email" type="email" autocomplete="email" required /></label>
+            <div class="field-pair">
+              <label class="field field--date"><span class="field__label">Data</span><input name="data" type="date" /></label>
+              <label class="field"><span class="field__label">Liczba osób</span><input name="osoby" type="number" min="1" inputmode="numeric" placeholder="np. 30" /></label>
+            </div>
+            <label class="field field--area"><span class="field__label">Opisz, co planujesz</span><textarea name="opis" rows="4"></textarea></label>
+          </div>
+          <label class="check"><input type="checkbox" name="zgoda" required /><span class="check__box" aria-hidden="true"></span><span>Zgadzam się na przetwarzanie danych zgodnie z polityką prywatności.</span></label>
+          <button class="form-send" type="submit"><span>Wyślij zapytanie</span><span aria-hidden="true">→</span></button>
+          <p class="form-msg" id="brief-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Stopka 2101:1834 (ta sama co na stronie głównej) -->
+  <footer class="foot">
+    <img class="foot__logo" src="assets/home-v1/wordmark-footer.svg" width="1360" height="306" alt="BAKEN" loading="lazy" />
+    <div class="foot__row">
+      <div class="foot__links">
+        <a href="#" aria-label="Instagram"><img src="assets/home-v1/instagram.svg" width="16.3636" height="16.3636" alt="" /></a>
+        <a href="#">Polityka prywatności</a>
+        <a href="#">Polityka cookies</a>
+        <a href="#">Regulamin</a>
+      </div>
+      <a href="#">made with love by we3studio</a>
+    </div>
+  </footer>
+
+  <!-- Submenu Lokale: wstawiane przez JS do nawigacji (jak na stronie głównej) -->
+  <template id="submenu-lokale">
+    <div class="submenu" aria-label="Lokale">
+      <a class="submenu__tile" href="index.html#lokal-zurawia">
+        <img src="assets/home-v1/lokal-zurawia.jpg" alt="" />
+        <span class="submenu__text"><span class="submenu__area">Śródmieście</span><span class="submenu__name">Żurawia</span></span>
+        <span class="submenu__cta">Zobacz lokal</span>
+      </a>
+      <a class="submenu__tile" href="lokal-browary.html">
+        <img src="assets/home-v1/lokal-browary.jpg" alt="" />
+        <span class="submenu__text"><span class="submenu__area">Wola</span><span class="submenu__name">Browary Warszawskie</span></span>
+        <span class="submenu__cta">Zobacz lokal</span>
+      </a>
+      <a class="submenu__tile" href="index.html#lokal-ochota">
+        <img src="assets/home-v1/lokal-ochota.jpg" alt="" style="object-position: 90% 50%" />
+        <span class="submenu__text"><span class="submenu__area">Ochota</span><span class="submenu__name">Ochota</span></span>
+        <span class="submenu__cta">Zobacz lokal</span>
+      </a>
+      <a class="submenu__tile" href="index.html#lokal-zoliborz">
+        <img src="assets/home-v1/lokal-zoliborz.jpg" alt="" />
+        <span class="submenu__text"><span class="submenu__area">Żoliborz</span><span class="submenu__name">Żoliborz</span></span>
+        <span class="submenu__cta">Zobacz lokal</span>
+      </a>
+    </div>
+  </template>
+  <div class="dim" aria-hidden="true"></div>
+
+  <script src="strona-glowna.js?v=20"></script>
+  <script src="eventy.js?v=6"></script>
+</body>
+</html>

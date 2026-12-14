@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BAKEN — piekarnia, bistro i bar z winem</title>
+  <link rel="stylesheet" href="strona-glowna.css?v=34" />
+</head>
+<body class="page-home m-ok">
+  <!-- Figma: BAKEN (Copy) › Home 2168:6734 › Strona główna · design v1 (Copenhagen editorial) 2082:2676 -->
+
+  <!-- Nawigacja w hero (2082:2929): zostaje na zdjęciu i odjeżdża razem z nim -->
+  <header class="nav nav--hero" data-node-id="2082:2929">
+    <a class="nav__lang" href="#" lang="en">EN</a>
+    <!-- Mobile (2184:2119): Zarezerwuj i ikona menu po lewej; na desktopie ukryty -->
+    <a class="btn nav__btn-m" href="#lokale" data-rezerwuj>Zarezerwuj</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu-hero">Menu</button>
+    <div class="nav__right" id="nav-menu-hero">
+      <nav aria-label="Główna">
+        <ul class="nav__links">
+          <li class="has-sub"><a href="#lokale" class="nav__sub-trigger" aria-haspopup="true" aria-expanded="false">Lokale</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="eventy.html">Eventy &amp; Catering</a></li>
+          <li><a href="o-nas.html">O nas</a></li>
+          <li><a href="#sklep">Sklep</a></li>
+        </ul>
+      </nav>
+      <a class="btn" href="#lokale" data-rezerwuj>Zarezerwuj</a>
+    </div>
+  </header>
+
+  <!-- Nawigacja przyklejona (2150:6545): wyjeżdża z góry, gdy nawigacja z hero zniknie z ekranu -->
+  <header class="nav nav--sticky" id="nav-sticky" data-node-id="2150:6545" inert>
+    <a class="nav__lang" href="#" lang="en">EN</a>
+    <div class="nav__end">
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu-sticky">Menu</button>
+      <div class="nav__right" id="nav-menu-sticky">
+        <nav aria-label="Główna (przyklejona)">
+          <ul class="nav__links">
+            <li class="has-sub"><a href="#lokale" class="nav__sub-trigger" aria-haspopup="true" aria-expanded="false">Lokale</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="eventy.html">Eventy &amp; Catering</a></li>
+            <li><a href="o-nas.html">O nas</a></li>
+            <li><a href="#sklep">Sklep</a></li>
+          </ul>
+        </nav>
+        <a class="btn" href="#lokale" data-rezerwuj>Zarezerwuj</a>
+      </div>
+      <a class="btn nav__btn-m" href="#lokale" data-rezerwuj>Zarezerwuj</a>
+      <a class="nav__logo" href="#" aria-label="BAKEN, do góry strony">BAKEN</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero 2082:2677 -->
+    <section class="hero" aria-label="BAKEN">
+      <!-- Wideo z Figmy (wypełnienie ramki Hero) trzeba wyeksportować ręcznie do assets/home-v1/hero.mp4;
+           do tego czasu widać kadr hero.jpg z atrybutu poster. -->
+      <video class="hero__bg hero__bg--video" poster="assets/home-v1/hero.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Wnętrze piekarni BAKEN wieczorem">
+        <source src="assets/home-v1/hero.mp4" type="video/mp4" />
+      </video>
+      <h1 class="hero__wordmark">
+        <img src="assets/home-v1/wordmark-hero.svg" width="1138.5" height="256.503" alt="BAKEN" />
+      </h1>
+      <ul class="hero__places">
+        <li><a href="#lokal-zurawia"><span>Żurawia 6/12</span><strong>Śródmieście</strong></a></li>
+        <li><a href="#lokal-browary"><span>Krochmalna 61</span><strong>Browary Warszawskie</strong></a></li>
+        <li><a href="#lokal-ochota"><span>Filtrowa 64</span><strong>Ochota</strong></a></li>
+        <li><a href="#lokal-zoliborz"><span>Jana Jeziorańskiego 1</span><strong>Żoliborz</strong></a></li>
+      </ul>
+    </section>
+
+    <!-- Koncept · wersja wizerunkowa 2082:2709 -->
+    <section class="section koncept" id="koncept">
+      <div class="koncept__tresc">
+        <h2 class="display koncept__title">Piekarnia, bistro <br />i bar z winem.</h2>
+        <div class="koncept__row">
+          <p class="koncept__lead">jeden rytm dnia</p>
+          <div class="koncept__body">
+            <div class="koncept__cols">
+              <p>Rano pachnie chlebem prosto z pieca i pierwszą kawą. W ciągu dnia stoły wypełniają się lunchem, a wypieki znikają na wynos. Wieczorem przygaszamy światło, otwieramy naturalne wino i dzielimy talerze. Ten sam zakwas, te same ręce, tylko nastrój inny.</p>
+              <p>Rano pachnie chlebem prosto z pieca i pierwszą kawą. W ciągu dnia stoły wypełniają się lunchem, a wypieki znikają na wynos. Wieczorem przygaszamy światło, otwieramy naturalne wino i dzielimy talerze. Ten sam zakwas, te same ręce, tylko nastrój inny.</p>
+            </div>
+            <div class="linkrow linkrow--wide">
+              <a class="link" href="o-nas.html">Poznaj naszą historię</a>
+              <a class="link" href="menu.html">Poznaj naszą kartę</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rytm dnia 2082:2722: kropka-słońce wędruje po łuku nad linią horyzontu (sun-arc.js) -->
+      <div class="rytm">
+        <div class="sky" aria-hidden="true">
+          <div class="sky__clip">
+            <div class="sun">
+              <span class="sun__time">10:12</span>
+              <img class="sun__dot" src="assets/home-v1/dot.svg" width="16" height="16" alt="" />
+            </div>
+          </div>
+          <img class="sky__horizon" src="assets/home-v1/horizon.svg" width="1358.5" height="1" alt="" />
+        </div>
+        <div class="pory">
+          <article class="pora">
+            <header class="pora__head">
+              <h3 class="pora__title">Rano</h3>
+              <p class="pora__desc">Chleb prosto z pieca, śniadania i kawa.</p>
+            </header>
+            <div class="photo pora__foto"><img src="assets/home-v1/rano.jpg" alt="Śniadanie: tost z jajkiem i kawa" loading="lazy" /></div>
+          </article>
+          <article class="pora">
+            <header class="pora__head">
+              <h3 class="pora__title">W ciągu dnia</h3>
+              <p class="pora__desc">Lunch, wypieki i coś na wynos.</p>
+            </header>
+            <div class="photo pora__foto"><img src="assets/home-v1/dzien.jpg" alt="Talerze z lunchem na stole" loading="lazy" /></div>
+          </article>
+          <article class="pora">
+            <header class="pora__head">
+              <h3 class="pora__title">Wieczorem</h3>
+              <p class="pora__desc">Kolacje do dzielenia i naturalne wino.</p>
+            </header>
+            <div class="photo pora__foto"><img src="assets/home-v1/wieczor.jpg" alt="Stolik wieczorem z winem" loading="lazy" /></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lokale 2082:2759 -->
+    <section class="section section--rule lokale" id="lokale">
+      <h2 class="display">Cztery miejsca, <br />każde trochę inne.</h2>
+      <div class="grid4">
+        <article class="lokal" id="lokal-zurawia">
+          <a class="photo lokal__foto" href="#"><img src="assets/home-v1/lokal-zurawia.jpg" alt="BAKEN Żurawia z zewnątrz" loading="lazy" /></a>
+          <h3 class="lokal__name">Żurawia</h3>
+          <p class="body">Śródmieście · Żurawia 6/12<br /><a class="plain" href="https://maps.google.com/?q=Żurawia+6/12+Warszawa" target="_blank" rel="noopener">(wyznacz trasę)</a></p>
+          <dl class="hours" data-hours></dl>
+          <p class="body"><a class="plain" href="tel:+48564843434">+ 48 564 843 434</a></p>
+          <div class="linkrow lokal__links">
+            <a class="link" href="#">Zobacz lokal</a>
+            <a class="link" href="#" data-book="Żurawia">Rezerwacja</a>
+          </div>
+        </article>
+        <article class="lokal" id="lokal-browary">
+          <a class="photo lokal__foto" href="lokal-browary.html"><img src="assets/home-v1/lokal-browary.jpg" alt="BAKEN Browary Warszawskie z zewnątrz" loading="lazy" /></a>
+          <h3 class="lokal__name">Browary<br />Warszawskie</h3>
+          <p class="body">Wola · Krochmalna 61<br /><a class="plain" href="https://maps.google.com/?q=Krochmalna+61+Warszawa" target="_blank" rel="noopener">(wyznacz trasę)</a></p>
+          <dl class="hours" data-hours></dl>
+          <p class="body"><a class="plain" href="tel:+48564843434">+ 48 564 843 434</a></p>
+          <div class="linkrow lokal__links">
+            <a class="link" href="lokal-browary.html">Zobacz lokal</a>
+            <a class="link" href="lokal-browary.html#rezerwacja" data-book="Browary Warszawskie">Rezerwacja</a>
+          </div>
+        </article>
+        <article class="lokal" id="lokal-ochota">
+          <a class="photo lokal__foto" href="#"><img src="assets/home-v1/lokal-ochota.jpg" alt="BAKEN Ochota z zewnątrz" loading="lazy" style="object-position: 90% 50%" /></a>
+          <h3 class="lokal__name">Ochota</h3>
+          <p class="body">Ochota · Filtrowa 64<br /><a class="plain" href="https://maps.google.com/?q=Filtrowa+64+Warszawa" target="_blank" rel="noopener">(wyznacz trasę)</a></p>
+          <dl class="hours" data-hours></dl>
+          <p class="body"><a class="plain" href="tel:+48564843434">+ 48 564 843 434</a></p>
+          <div class="linkrow lokal__links">
+            <a class="link" href="#">Zobacz lokal</a>
+            <a class="link" href="#" data-book="Ochota">Rezerwacja</a>
+          </div>
+        </article>
+        <article class="lokal" id="lokal-zoliborz">
+          <a class="photo lokal__foto" href="#"><img src="assets/home-v1/lokal-zoliborz.jpg" alt="BAKEN Żoliborz, ogródek" loading="lazy" /></a>
+          <h3 class="lokal__name">Żoliborz</h3>
+          <p class="body">Żoliborz · Jana Jeziorańskiego 1,<br /><a class="plain" href="https://maps.google.com/?q=Jana+Jeziorańskiego+1+Warszawa" target="_blank" rel="noopener">(wyznacz trasę)</a></p>
+          <dl class="hours" data-hours></dl>
+          <p class="body"><a class="plain" href="tel:+48564843434">+ 48 564 843 434</a></p>
+          <div class="linkrow lokal__links">
+            <a class="link" href="#">Zobacz lokal</a>
+            <a class="link" href="#" data-book="Żoliborz">Rezerwacja</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Eventy i catering 2082:2822 -->
+    <section class="section section--stone eventy" id="eventy">
+      <h2 class="display">Przy jednym stole <br />albo u Ciebie.</h2>
+      <div class="grid2">
+        <article class="oferta">
+          <div class="photo oferta__foto"><img src="assets/home-v1/wieczor.jpg" alt="Stół przygotowany na kolację" loading="lazy" /></div>
+          <h3 class="oferta__title">Eventy i spotkania</h3>
+          <p class="oferta__desc">Kolacje firmowe, urodziny, śniadania prasowe i wynajem całego lokalu.</p>
+          <div class="linkrow"><a class="link" href="#" data-dialog="zapytanie">Wyślij zapytanie</a></div>
+        </article>
+        <article class="oferta">
+          <div class="photo oferta__foto"><img src="assets/home-v1/catering.jpg" alt="Pieczywo i świece na stole" loading="lazy" style="object-position: 50% 65%" /></div>
+          <h3 class="oferta__title">Catering</h3>
+          <p class="oferta__desc">Śniadania i przekąski na spotkania, do biura i na eventy.</p>
+          <div class="linkrow">
+            <a class="link" href="#sklep">Zamów w sklepie lokal</a>
+            <a class="link" href="#" data-dialog="zapytanie">Zapytaj o wycenę</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sklep 2082:2844 -->
+    <section class="section section--rule sklep" id="sklep">
+      <div class="sklep__head">
+        <h2 class="display">Na wynos <br />i na prezent.</h2>
+        <a class="link" href="#">Przejdź do sklepu</a>
+      </div>
+      <div class="grid4">
+        <a class="produkt" href="#">
+          <div class="photo produkt__foto"><img src="assets/home-v1/sklep-coffee.jpg" alt="Cinnamon roll i drip coffee" loading="lazy" /></div>
+          <div class="produkt__row"><h3 class="produkt__name">Cinnamon roll specialty <br />drip coffee</h3><span class="produkt__price">69 zł</span></div>
+        </a>
+        <a class="produkt" href="#">
+          <div class="photo produkt__foto"><img src="assets/home-v1/sklep-skarpetki.jpg" alt="Skarpetki BAKEN" loading="lazy" /></div>
+          <div class="produkt__row"><h3 class="produkt__name">Skarpetki BAKEN</h3><span class="produkt__price">39 zł</span></div>
+        </a>
+        <a class="produkt" href="#">
+          <div class="photo produkt__foto"><img src="assets/home-v1/sklep-torba.jpg" alt="Torba BAKEN" loading="lazy" /></div>
+          <div class="produkt__row"><h3 class="produkt__name">Torba BAKEN</h3><span class="produkt__price">45 zł</span></div>
+        </a>
+        <a class="produkt" href="#">
+          <div class="photo produkt__foto"><img src="assets/home-v1/sklep-czapka.jpg" alt="Czapka BAKEN x PROSTO" loading="lazy" /></div>
+          <div class="produkt__row"><h3 class="produkt__name">Czapka <br />BAKEN x PROSTO</h3><span class="produkt__price">99 zł</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Newsletter 2082:2871 -->
+    <section class="newsletter" aria-labelledby="nl-title">
+      <img class="newsletter__bg" src="assets/home-v1/newsletter.jpg" alt="" loading="lazy" />
+      <h2 class="display newsletter__title" id="nl-title">Odzywamy się <br />kilka razy w roku.</h2>
+      <form class="newsletter__box" id="newsletter" novalidate>
+        <p class="newsletter__lead">Rezerwacje świąteczne, nowe lokale, sezonowe wypieki. Bez spamu.</p>
+        <div class="newsletter__fields">
+          <div class="field field--action">
+            <label class="field__label" for="nl-email">Twój e-mail</label>
+            <input id="nl-email" name="email" type="email" autocomplete="email" required />
+            <button class="field__action" type="submit">Zapisz się →</button>
+          </div>
+          <label class="check">
+            <input type="checkbox" name="zgoda" required />
+            <span class="check__box" aria-hidden="true"></span>
+            <span>Zapisując się, zgadzasz się na przetwarzanie danych zgodnie z polityką prywatności.</span>
+          </label>
+          <p class="newsletter__msg" id="nl-msg" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer 2082:2882 -->
+  <footer class="foot">
+    <img class="foot__logo" src="assets/home-v1/wordmark-footer.svg" width="1360" height="306" alt="BAKEN" loading="lazy" />
+    <div class="foot__row">
+      <div class="foot__links">
+        <a href="#" aria-label="Instagram"><img src="assets/home-v1/instagram.svg" width="16.3636" height="16.3636" alt="" /></a>
+        <a href="#">Polityka prywatności</a>
+        <a href="#">Polityka cookies</a>
+        <a href="#">Regulamin</a>
+      </div>
+      <a href="#">made with love by we3studio</a>
+    </div>
+  </footer>
+
+  <!-- Makieta formularza zapytania (Eventy / Catering) -->
+  <dialog class="modal" id="zapytanie" aria-labelledby="zap-title">
+    <form method="dialog" class="modal__form" id="zap-form">
+      <div class="modal__head">
+        <h2 id="zap-title">Zapytanie</h2>
+        <button class="modal__close" value="cancel" formnovalidate aria-label="Zamknij">×</button>
+      </div>
+      <div class="fields">
+        <label class="field"><span class="field__label">Imię</span><input name="imie" required autocomplete="name" /></label>
+        <label class="field"><span class="field__label">E-mail</span><input name="email" type="email" required autocomplete="email" /></label>
+        <div class="field-pair">
+          <label class="field field--select is-filled"><span class="field__label">Lokal</span>
+            <select name="lokal"><option>Żurawia</option><option>Browary Warszawskie</option><option>Ochota</option><option>Żoliborz</option><option>Catering</option></select>
+          </label>
+          <label class="field"><span class="field__label">Liczba osób</span><input name="osoby" type="number" min="1" inputmode="numeric" placeholder="np. 10" /></label>
+        </div>
+        <label class="field field--area"><span class="field__label">Wiadomość</span><textarea name="msg" rows="3"></textarea></label>
+      </div>
+      <button class="form-send" value="send"><span>Wyślij</span><span aria-hidden="true">→</span></button>
+    </form>
+  </dialog>
+
+  <!-- Submenu Lokale (2172:2558 / hover 2172:2224): wstawiane przez JS do obu nawigacji -->
+  <template id="submenu-lokale">
+    <div class="submenu" aria-label="Lokale">
+      <a class="submenu__tile" href="#lokal-zurawia">
+        <img src="assets/home-v1/lokal-zurawia.jpg" alt="" />
+        <span class="submenu__text"><span class="submenu__area">Śródmieście</span><span class="submenu__name">Żurawia</span></span>
+        <span class="submenu__cta">Zobacz lokal</span>
+      </a>
+      <a class="submenu__tile" href="lokal-browary.html">
+        <img src="assets/home-v1/lokal-browary.jpg" alt="" />
+        <span class="submenu__text"><span class="submenu__area">Wola</span><span class="submenu__name">Browary Warszawskie</span></span>
+        <span class="submenu__cta">Zobacz lokal</span>
+      </a>
+      <a class="submenu__tile" href="#lokal-ochota">
+        <img src="assets/home-v1/lokal-ochota.jpg" alt="" style="object-position: 90% 50%" />
+        <span class="submenu__text"><span class="submenu__area">Ochota</span><span class="submenu__name">Ochota</span></span>
+        <span class="submenu__cta">Zobacz lokal</span>
+      </a>
+      <a class="submenu__tile" href="#lokal-zoliborz">
+        <img src="assets/home-v1/lokal-zoliborz.jpg" alt="" />
+        <span class="submenu__text"><span class="submenu__area">Żoliborz</span><span class="submenu__name">Żoliborz</span></span>
+        <span class="submenu__cta">Zobacz lokal</span>
+      </a>
+    </div>
+  </template>
+  <div class="dim" aria-hidden="true"></div>
+
+  <script src="sun-arc.js"></script>
+  <script src="strona-glowna.js?v=20"></script>
+</body>
+</html>
