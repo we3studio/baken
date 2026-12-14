@@ -137,21 +137,20 @@
   .m-ok .extra__name { font-weight: 400; }
   .m-ok .mpanel__note { padding-top: 24px; font-size: 14px; }
 
-  /* Podstrona Menu: tytuł, pasek lokali i pasek części karty (oba przyklejone), PDF, pozycje */
+  /* Podstrona Menu: tytuł, lista lokali, pasek części karty (przyklejony), PDF, pozycje */
   .page-menu main { padding-top: 56px; }
   .menu-page.section { gap: 0; padding: 32px 0 56px; }
   .menu-page .menu-title { padding: 0 var(--pad) 80px; font-size: 96px; line-height: .88; letter-spacing: -0.03em; }
   .menu-page .lokpick, .menu-page .menu-grid, .menu-page .menu-side { display: contents; }
   .lokpick__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* Wybór lokalu: wszystkie lokale naraz, jeden pod drugim (Figma 2228:2628 w ramce 2228:2521).
+     Lista nie jest przyklejona (ok. 160 px zasłaniałoby kartę); przy scrollu zostaje tylko pasek części karty. */
   .lokpick__list {
-    position: sticky; top: 55px; z-index: 3;
-    display: flex; gap: 20px; padding: 14px var(--pad);
-    border-top: 1px solid var(--rule); border-bottom: 0; background: var(--paper);
-    overflow-x: auto; scrollbar-width: none;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px var(--pad);
+    border-top: 1px solid var(--rule); border-bottom: 0;
   }
-  .lokpick__list::-webkit-scrollbar { display: none; }
-  .lokpick__btn { flex: none; font-size: 22px; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+  .lokpick__btn { font-size: 20px; line-height: 1.2; text-transform: none; white-space: nowrap; }
   .lokpick__btn br { display: none; }
-  .menu-page { --tabs-top: 106px; } /* 55 + wysokość paska lokali (51 px); górna linia zakładek oddziela oba paski */
+  .menu-page { --tabs-top: 55px; } /* zakładki przyklejają się tuż pod nawigacją */
   .menu-page .menu-side > .link { align-self: flex-end; margin: 8px var(--pad) 0; }
 }
