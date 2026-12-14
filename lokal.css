@@ -48,7 +48,7 @@ a { color: inherit; }
   letter-spacing: -0.01em;
   text-transform: uppercase;
 }
-.meta { font: 500 12px/1.2 var(--font-sans); text-transform: uppercase; }
+.meta { font: 400 12px/1.2 var(--font-sans); text-transform: uppercase; }
 .caption { font: 400 10px/1.2 var(--font-sans); text-transform: uppercase; letter-spacing: 0.04em; }
 
 .bk-textlink { transition: border-color .2s ease; }
@@ -86,9 +86,9 @@ a { color: inherit; }
 
 .hours { font: 400 14px/1.45 var(--font-sans); font-variant-numeric: tabular-nums; }
 .hours div { display: flex; justify-content: space-between; gap: var(--space-4); max-width: 200px; }
-.hours .is-today { font-weight: 500; }
+.hours .is-today { font-weight: 400; }
 
-.status { display: flex; align-items: center; gap: var(--space-2); font: 500 12px/1.2 var(--font-sans); text-transform: uppercase; }
+.status { display: flex; align-items: center; gap: var(--space-2); font: 400 12px/1.2 var(--font-sans); text-transform: uppercase; }
 .status__dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--ink); }
 .status.is-open .status__dot { background: var(--ink); }
 
@@ -141,7 +141,7 @@ a { color: inherit; }
   border-bottom: 1px solid transparent;
   transition: border-color .2s ease;
 }
-.tab sup { font: 500 10px/1.2 var(--font-sans); padding-top: 6px; }
+.tab sup { font: 400 10px/1.2 var(--font-sans); padding-top: 6px; }
 .tab:hover { border-bottom-color: var(--rule); }
 .tab[aria-selected="true"] { border-bottom-color: var(--ink); }
 
