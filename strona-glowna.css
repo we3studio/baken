@@ -62,7 +62,7 @@ button { font: inherit; color: inherit; }
 .link {
   display: inline-block;
   padding-bottom: 4px;
-  font-weight: 500;
+  font-weight: 400;
   font-size: 14px;
   line-height: normal;
   text-transform: uppercase;
@@ -295,7 +295,7 @@ button { font: inherit; color: inherit; }
 }
 .hero__places a { display: flex; flex-direction: column; gap: 6px; white-space: nowrap; }
 .hero__places span { font-size: 10px; }
-.hero__places strong { font-weight: 500; font-size: 14px; }
+.hero__places strong { font-weight: 400; font-size: 14px; }
 .hero__places strong {
   padding-bottom: 2px;
   background: linear-gradient(currentColor, currentColor) no-repeat 100% 100% / 0 1px;
@@ -345,7 +345,7 @@ button { font: inherit; color: inherit; }
   gap: 5px;
   will-change: transform;
 }
-.sun__time { font-weight: 500; font-size: 12px; line-height: 15px; text-transform: uppercase; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sun__time { font-weight: 400; font-size: 12px; line-height: 15px; text-transform: uppercase; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sun__dot {
   width: 16px;
   height: 16px;
@@ -392,7 +392,7 @@ button { font: inherit; color: inherit; }
 .produkt__foto { height: 380px; }
 .produkt__row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .produkt__name { max-width: 279px; font-weight: 400; font-size: 22px; line-height: 1; }
-.produkt__price { font-weight: 500; font-size: 14px; line-height: 1.45; letter-spacing: -0.001em; white-space: nowrap; }
+.produkt__price { font-weight: 400; font-size: 14px; line-height: 1.45; letter-spacing: -0.001em; white-space: nowrap; }
 
 /* ── Newsletter (2082:2871) ── */
 .newsletter {
