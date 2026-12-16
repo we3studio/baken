@@ -43,6 +43,22 @@
 .lk-rez__text { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; max-width: 437px; }
 .lk-widget { display: flex; flex-direction: column; gap: 24px; flex: 0 1 670px; padding: 24px; background: var(--paper); }
 .lk-widget__fields { display: flex; flex-direction: column; gap: 24px; flex: 1; }
+/* Prawdziwy widget (iframe Mój Stolik): bez paddingu i tła pod spodem. Na desktopie zaczyna się na górze sekcji,
+   obok nagłówka; nagłówek i tekst w lewej kolumnie. */
+.lk-widget--embed { padding: 0 !important; background: none; }
+@media (min-width: 1201px) {
+  .lk-rez:has(.lk-widget--embed) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 670px);
+    grid-template-rows: auto 1fr;
+    column-gap: 40px;
+    row-gap: var(--section);
+  }
+  .lk-rez:has(.lk-widget--embed) .lk-rez__row { display: contents; }
+  .lk-rez:has(.lk-widget--embed) > .display { grid-column: 1; grid-row: 1; }
+  .lk-rez:has(.lk-widget--embed) .lk-rez__text { grid-column: 1; grid-row: 2; align-self: start; }
+  .lk-rez:has(.lk-widget--embed) .lk-widget--embed { grid-column: 2; grid-row: 1 / span 2; }
+}
 
 /* ── Przestrzeń na eventy (2206:3571): tytuł, pod nim lista okazji z opisem na dole i zdjęcie
    (układ listy, opisu i zdjęcia: reguły .ev-okazje z eventy.css, jak na stronie eventów) ── */

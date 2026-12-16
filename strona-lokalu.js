@@ -1,4 +1,4 @@
-/* BAKEN — strona lokalu: status otwarcia w hero, dzisiejszy wiersz godzin, makieta widgetu rezerwacji. */
+/* BAKEN — strona lokalu: status otwarcia w hero, dzisiejszy wiersz godzin. Widget rezerwacji to iframe Mój Stolik w HTML. */
 (function () {
   'use strict';
 
@@ -30,17 +30,4 @@
     status.hidden = false;
   }
   try { update(); setInterval(update, 60000); } catch (e) { /* zostają same godziny */ }
-
-  /* Makieta widgetu Mój Stolik: bez wysyłki, tylko potwierdzenie */
-  var form = document.getElementById('lk-widget');
-  if (form) {
-    var msg = document.getElementById('lk-widget-msg');
-    var date = form.elements.data;
-    try { date.min = new Date().toISOString().slice(0, 10); } catch (e) {}
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      msg.textContent = 'To makieta: tu widget Mój Stolik potwierdzi rezerwację (' + form.elements.osoby.value + ' os., ' + date.value + ', ' + form.elements.godzina.value + ').';
-    });
-  }
 })();

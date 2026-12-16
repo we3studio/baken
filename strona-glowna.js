@@ -491,6 +491,35 @@
     ['Ochota', 'Filtrowa 64'],
     ['Żoliborz', 'Jana Jeziorańskiego 1']
   ];
+  // Lokale z prawdziwym formularzem Mój Stolik (iframe z motywem „baken”); Żurawia nie ma jeszcze kodu, zostaje makietą.
+  // Wysokość iframe ustawia skrypt plugin-embed.js (1000 px to tylko wartość początkowa).
+  var MOJSTOLIK = {
+    'Browary Warszawskie': {
+      src: 'https://mojstolik.pl/pl/restaurant/baken/d524ff94f843b6a2d0a795ad353db7ba/?plugin=true&style=baken&autoHeight=true',
+      title: 'Rezerwacja stolika — BAKEN Browary Warszawskie'
+    },
+    'Ochota': {
+      src: 'https://mojstolik.pl/pl/restaurant/baken-ochota/4ee6a5f2586db3ea17160a358110e16f/?plugin=true&style=baken&autoHeight=true',
+      title: 'Rezerwacja stolika — BAKEN Ochota'
+    },
+    'Żoliborz': {
+      src: 'https://mojstolik.pl/pl/restaurant/baken-zoliborz/c30fc2d71dccd7de6cb3af8f62d8772/?plugin=true&style=baken&autoHeight=true',
+      title: 'Rezerwacja stolika — BAKEN Żoliborz'
+    }
+  };
+  var MOJSTOLIK_ORIGIN = 'https://mojstolik.pl';
+  function measureFrame(frame) {
+    if (frame.contentWindow) frame.contentWindow.postMessage({ type: 'mojstolik:plugin:measure' }, MOJSTOLIK_ORIGIN);
+  }
+  // Wspólny skrypt dostawcy: raz na stronę, dopiero przy pierwszym otwarciu popupu
+  function loadMojstolikScript(onload) {
+    if (document.querySelector('script[src="' + MOJSTOLIK_ORIGIN + '/plugin-embed.js"]')) return;
+    var sc = document.createElement('script');
+    sc.src = MOJSTOLIK_ORIGIN + '/plugin-embed.js';
+    sc.defer = true;
+    sc.onload = onload;
+    document.body.appendChild(sc);
+  }
   var GODZINY = ['8:00', '9:00', '10:00', '11:00', '12:00', '13:00', '14:00', '16:30', '17:30', '18:00', '19:00', '20:00', '21:00'];
   var rez = null;
   function buildRez() {
@@ -524,6 +553,7 @@
                 return '<label class="rez__lokal"><input type="radio" name="lokal" value="' + l[0] + '"' + (i === 0 ? ' checked' : '') + ' /><span>' + l[0] + '<small>' + l[1] + '</small></span></label>';
               }).join('') +
             '</fieldset>' +
+            '<div class="rez__embed" hidden></div>' +
             '<div class="rez__fields">' +
               '<label class="field field--date"><span class="field__label">Data</span><input name="data" type="date" required /></label>' +
               '<label class="field field--select is-filled"><span class="field__label">Godzina</span><select name="godzina">' + GODZINY.map(function (g) { return '<option' + (g === '18:00' ? ' selected' : '') + '>' + g + '</option>'; }).join('') + '</select></label>' +
@@ -563,6 +593,33 @@
     var msg = form.querySelector('.form-msg');
     var zap = rez.querySelector('[data-step="zapytanie"] .rez__form');
     var zapMsg = zap.querySelector('.form-msg');
+    var embed = form.querySelector('.rez__embed');
+    var frames = {};
+    // Lokal z Mój Stolik: zamiast pól makiety pokaż jego iframe (tworzony raz, przy pierwszym wyborze)
+    function syncLokal() {
+      var lokal = form.elements.lokal.value;
+      var cfg = MOJSTOLIK[lokal];
+      form.classList.toggle('is-embed', !!cfg);
+      embed.hidden = !cfg;
+      Object.keys(frames).forEach(function (k) { frames[k].hidden = k !== lokal; });
+      if (!cfg) return;
+      if (!frames[lokal]) {
+        var frame = document.createElement('iframe');
+        frame.setAttribute('data-mojstolik-auto-height', '');
+        frame.src = cfg.src;
+        frame.title = cfg.title;
+        frame.style.cssText = 'display:block;width:100%;height:1000px;margin:0;border:0;background:#ffffff;';
+        frame.addEventListener('load', function () { measureFrame(frame); });
+        embed.appendChild(frame);
+        frames[lokal] = frame;
+      } else {
+        measureFrame(frames[lokal]);
+      }
+    }
+    rez.syncLokal = syncLokal;
+    form.querySelectorAll('input[name="lokal"]').forEach(function (r) { r.addEventListener('change', syncLokal); });
+    // skrypt mógł dojść po załadowaniu iframe: zmierz jeszcze raz
+    loadMojstolikScript(function () { Object.keys(frames).forEach(function (k) { measureFrame(frames[k]); }); });
     try { form.elements.data.min = zap.elements.data.min = new Date().toISOString().slice(0, 10); } catch (e) {}
 
     rez.show = function (step) {
@@ -575,7 +632,7 @@
       back.hidden = step === 'wybor';
       rez.querySelector('.rez__inner').scrollTop = 0;
     };
-    rez.querySelector('[data-go="stolik"]').addEventListener('click', function () { rez.show('stolik'); });
+    rez.querySelector('[data-go="stolik"]').addEventListener('click', function () { rez.show('stolik'); syncLokal(); });
     back.addEventListener('click', function () { rez.show('wybor'); });
     rez.querySelector('.rez__close').addEventListener('click', function () { rez.close(); });
     rez.addEventListener('click', function (e) { if (e.target === rez) rez.close(); }); // klik w tło
@@ -608,6 +665,7 @@
       var radio = rez.querySelector('input[name="lokal"][value="' + lokal + '"]');
       if (radio) radio.checked = true;
       rez.show('stolik');
+      rez.syncLokal();
     } else {
       rez.show('wybor');
     }
