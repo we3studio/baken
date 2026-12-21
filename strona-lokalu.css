@@ -22,7 +22,7 @@
 .lk-info__link { padding-top: 12px; }
 .lk-hours div { display: flex; gap: .6em; }
 .lk-hours dt { min-width: 4.2em; }
-.lk-hours .is-today { font-weight: 500; }
+.lk-hours .is-today { font-weight: 400; }
 
 /* ── Opis i galeria (2080:1709) ── */
 .lk-opis { gap: 40px; border-bottom: 1px solid var(--rule); }

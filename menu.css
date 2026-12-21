@@ -15,7 +15,7 @@
 
 /* ── Wybór lokalu (2150:6599) ── */
 .lokpick { display: flex; flex-direction: column; gap: 8px; }
-.lokpick__label { font-weight: 500; font-size: 10px; line-height: 1.2; text-transform: uppercase; }
+.lokpick__label { font-weight: 400; font-size: 10px; line-height: 1.2; text-transform: uppercase; }
 .lokpick__list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -58,7 +58,7 @@
   cursor: pointer;
 }
 .mtab__name { font-size: 32px; opacity: .2; transition: opacity .2s ease; }
-.mtab__time { font-weight: 500; font-size: 10px; white-space: nowrap; }
+.mtab__time { font-weight: 400; font-size: 10px; white-space: nowrap; }
 .mtab[aria-selected="true"] .mtab__name { opacity: 1; }
 .mtab:hover .mtab__name { opacity: .6; }
 .mtab[aria-selected="true"]:hover .mtab__name { opacity: 1; }
@@ -85,7 +85,7 @@
 .extras ul { border-top: 1px solid var(--rule); }
 .extra { display: flex; justify-content: space-between; gap: 16px; padding-block: 12px; border-bottom: 1px solid var(--rule); }
 .extra__price { flex: none; }
-.extra__name { font-weight: 500; }
+.extra__name { font-weight: 400; }
 .extras--one { grid-template-columns: minmax(0, 1fr); }
 .mpanel__note { font-size: 12px; line-height: 1.45; opacity: .6; }
 
